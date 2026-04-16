@@ -1,0 +1,25 @@
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'AC_Charging'
+compiling EVSFunctionAPP.c...
+..\CODE\APP\EVSFunctionAPP.c(321): warning:  #940-D: missing return statement at end of non-void function "short_circuit_protect" 
+  }
+..\CODE\APP\EVSFunctionAPP.c(641): warning:  #940-D: missing return statement at end of non-void function "evs_state_machine" 
+  }
+..\CODE\APP\EVSFunctionAPP.c(661): warning:  #177-D: variable "startcnt"  was declared but never referenced
+      static uint32_t startcnt = 0;
+..\CODE\APP\EVSFunctionAPP.c: 3 warnings, 0 errors
+linking...
+Program Size: Code=110224 RO-data=4544 RW-data=1160 ZI-data=82224  
+FromELF: creating hex file...
+After Build - User command #1: fromelf --bin --output .\charge_app.bin .\charge_app.axf
+After Build - User command #2: .\output\output_tool.bat
+PRD        D
+已复制         1 个文件。
+Merging bootloader and APP HEX files...
+project        chuangwei
+project type   1    
+version        1.0.11
+output bin \output\V1.0.11\ac_chuangwei_1D_v1.0.11.bin
+output hex \output\V1.0.11\ac_chuangwei_1D_v1.0.11.hex
+".\charge_app.axf" - 0 Error(s), 3 Warning(s).
+Build Time Elapsed:  00:00:03
