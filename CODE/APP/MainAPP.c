@@ -10,7 +10,7 @@
 #include "LeakFunctionAPP.h"
 #include "ERRFunctionAPP.h"
 #include "BlueFunctionAPP.h"
-
+#include "WSFuntionAPP.h"
 
 //硬件头文件
 #include "driver_gpio.h"
@@ -44,7 +44,7 @@ static void MainAPPHardwareInit(void)
 	driver_pwm_init();
 	driver_flash_init_extfalsh();
 	driver_capture_init();
-	driver_uart1_init(115200);  //蓝牙
+//	driver_uart1_init(115200);  //蓝牙
     PWM_WS2812B_Init(WS2812B_ARR);
 	driver_wdg_init();
 	delay_init();
@@ -72,16 +72,17 @@ void MainAppInit(void)
 	
 	//任务初始化
 	MiscCtrlAppInit();	
-	NetFunctionAppTaskInit();
+	//NetFunctionAppTaskInit();
 	MeterFunctionAppInit();
 	EVSFunctionAppInit();
 	CardFunctionAppInit();
-    LEDFunctionAppInit();
+  LEDFunctionAppInit();
 	TimerFunctionAppInit();
 	LCDFunctionAppInit();
 	LeakFunctionAppInit();
 	ErrFunctionAppInit();
-	BlueFunctionAppInit();
+	//BlueFunctionAppInit();
+	ProtocolHandler_Init();
 	/* 启动任务调度 */
 	vTaskStartScheduler();
 	

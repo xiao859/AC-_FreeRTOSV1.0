@@ -42,6 +42,7 @@
 ".\leakfunctionapp.o"
 ".\bluefunctionapp.o"
 ".\aes_encrypt.o"
+".\wsfunctionapp.o"
 ".\driver_gpio.o"
 ".\driver_uart2.o"
 ".\ring_buffer.o"

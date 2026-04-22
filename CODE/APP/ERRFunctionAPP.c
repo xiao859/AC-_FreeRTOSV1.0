@@ -199,7 +199,7 @@ void reportFault(FaultType fault)
     }
 }
 
-static void err_state_monitor(void)
+static void err_state_monitor(void)//注释CP、网络、4G相关故障
 {
 	PtsGPIOInputData pInput = GetGPIOInputData();
     ptsGPIOOutputData pOutput = GetGPIOOutputData();
@@ -218,11 +218,11 @@ static void err_state_monitor(void)
 	if (gt_meter_info.cal_realyopen_flag == 1)
 		return;
 
-	if(get_cp_volvalue() == 0)
-	{
-		memset(err_flag, 0, sizeof(err_flag));
-		p_err_code->err_code_bit.cp_no_diode_err = 0;
-	}
+//	if(get_cp_volvalue() == 0)
+//	{
+//		memset(err_flag, 0, sizeof(err_flag));
+//		p_err_code->err_code_bit.cp_no_diode_err = 0;
+//	}
 
 	if((charge_data_info.dev_port_status == DEV_CHARGE) || (charge_data_info.dev_port_status == DEV_PAUSE))
 	{
@@ -246,19 +246,19 @@ static void err_state_monitor(void)
             charge_data_info.order_fault_code = gt_err_code_data.err_code_byte; // 故障码
         }
 
-        else if (p_err_code->err_code_bit.cp_voltage_err == 1)
-        {
-            gt_evs_ctrl.evs_event.event_ctrl_flag = 3;                          // 停止事件
-            gt_evs_ctrl.evs_event.event_stop_reason = CHG_ABORT_CP_VOLT_FAULT;  // 停止原因为CP电压异常
-            charge_data_info.order_fault_code = gt_err_code_data.err_code_byte; // 故障码
-        }
+//        else if (p_err_code->err_code_bit.cp_voltage_err == 1)
+//        {
+//            gt_evs_ctrl.evs_event.event_ctrl_flag = 3;                          // 停止事件
+//            gt_evs_ctrl.evs_event.event_stop_reason = CHG_ABORT_CP_VOLT_FAULT;  // 停止原因为CP电压异常
+//            charge_data_info.order_fault_code = gt_err_code_data.err_code_byte; // 故障码
+//        }
 
-        else if (p_err_code->err_code_bit.cp_ground_err == 1)
-        {
-            gt_evs_ctrl.evs_event.event_ctrl_flag = 3;                          // 停止事件
-            gt_evs_ctrl.evs_event.event_stop_reason = CHG_ABORT_CP_SHORT_FAULT; // 停止原因为CP短路故障
-            charge_data_info.order_fault_code = gt_err_code_data.err_code_byte; // 故障码
-        }
+//        else if (p_err_code->err_code_bit.cp_ground_err == 1)
+//        {
+//            gt_evs_ctrl.evs_event.event_ctrl_flag = 3;                          // 停止事件
+//            gt_evs_ctrl.evs_event.event_stop_reason = CHG_ABORT_CP_SHORT_FAULT; // 停止原因为CP短路故障
+//            charge_data_info.order_fault_code = gt_err_code_data.err_code_byte; // 故障码
+//        }
 
         else if (p_err_code->err_code_bit.ac_freq_err == 1)
         {
@@ -727,68 +727,68 @@ static void err_state_monitor(void)
 	if(p_err_code->err_code_bit.temp_err == 1)
 		return;
 /**********************************************************************/
-    // CP状态检测
-    static uint16_t err_cnt[ERR_LEN] ={0};
-    CP_State_t current_state = detect_cp_state();
+//    // CP状态检测
+//    static uint16_t err_cnt[ERR_LEN] ={0};
+//    CP_State_t current_state = detect_cp_state();
 
-    if(current_state == CP_STATE_GROUND_FAULT) {
-        // 只处理接地故障
-      	if(err_cnt[CP_ERR] < ERROR_TIMEOUT_3S)
-		{
-			err_cnt[CP_ERR] ++;
-		}
-		else
-		{
-			err_cnt[CP_ERR] = ERROR_TIMEOUT_3S - 100;
-			p_err_code->err_code_bit.cp_ground_err  = 1;
-            p_err_code->err_code_bit.cp_voltage_err = 0;
-        }	
-    } 
-    else if(current_state == CP_STATE_VOLTAGE_ABNORMAL) {
-        // 只处理电压异常
-        if(err_cnt[CP_ERR] < ERROR_TIMEOUT_3S)
-		{
-			err_cnt[CP_ERR] ++;
-		}
-		else
-		{
-			err_cnt[CP_ERR] = ERROR_TIMEOUT_3S - 100;
-			p_err_code->err_code_bit.cp_voltage_err = 1;
-            p_err_code->err_code_bit.cp_ground_err  = 0;
-        }	
-    } 
-    else {
-        // 正常状态清除所有故障
-        if(p_err_code->err_code_bit.cp_err == 1 && err_cnt[CP_ERR] > 0) 
-        {
-            err_cnt[CP_ERR]--;
-        } 
-        else 
-        {
-            err_cnt[CP_ERR] = 0;
-            if (p_err_code->err_code_bit.cp_err == 1)
-            {
-                vTaskDelay(2000);
-                p_err_code->err_code_bit.cp_ground_err = p_err_code->err_code_bit.cp_voltage_err = p_err_code->err_code_bit.cp_err = 0;
-            }
-        }
-    }
+//    if(current_state == CP_STATE_GROUND_FAULT) {
+//        // 只处理接地故障
+//      	if(err_cnt[CP_ERR] < ERROR_TIMEOUT_3S)
+//		{
+//			err_cnt[CP_ERR] ++;
+//		}
+//		else
+//		{
+//			err_cnt[CP_ERR] = ERROR_TIMEOUT_3S - 100;
+//			p_err_code->err_code_bit.cp_ground_err  = 1;
+//            p_err_code->err_code_bit.cp_voltage_err = 0;
+//        }	
+//    } 
+//    else if(current_state == CP_STATE_VOLTAGE_ABNORMAL) {
+//        // 只处理电压异常
+//        if(err_cnt[CP_ERR] < ERROR_TIMEOUT_3S)
+//		{
+//			err_cnt[CP_ERR] ++;
+//		}
+//		else
+//		{
+//			err_cnt[CP_ERR] = ERROR_TIMEOUT_3S - 100;
+//			p_err_code->err_code_bit.cp_voltage_err = 1;
+//            p_err_code->err_code_bit.cp_ground_err  = 0;
+//        }	
+//    } 
+//    else {
+//        // 正常状态清除所有故障
+//        if(p_err_code->err_code_bit.cp_err == 1 && err_cnt[CP_ERR] > 0) 
+//        {
+//            err_cnt[CP_ERR]--;
+//        } 
+//        else 
+//        {
+//            err_cnt[CP_ERR] = 0;
+//            if (p_err_code->err_code_bit.cp_err == 1)
+//            {
+//                vTaskDelay(2000);
+//                p_err_code->err_code_bit.cp_ground_err = p_err_code->err_code_bit.cp_voltage_err = p_err_code->err_code_bit.cp_err = 0;
+//            }
+//        }
+//    }
 
-    if (p_err_code->err_code_bit.cp_ground_err == 1 || p_err_code->err_code_bit.cp_voltage_err == 1) 
-    {
-        p_err_code->err_code_bit.cp_err = 1;
-    }
+//    if (p_err_code->err_code_bit.cp_ground_err == 1 || p_err_code->err_code_bit.cp_voltage_err == 1) 
+//    {
+//        p_err_code->err_code_bit.cp_err = 1;
+//    }
 
-    // //拔枪恢复
-    // if(get_cp_volvalue() == 0)
-    // {
-    //     if (p_err_code->err_code_bit.cp_err == 1)
-    //         vTaskDelay(2000);
-    //     p_err_code->err_code_bit.cp_ground_err = p_err_code->err_code_bit.cp_voltage_err = p_err_code->err_code_bit.cp_err = 0;
-    // }
+//    // //拔枪恢复
+//    // if(get_cp_volvalue() == 0)
+//    // {
+//    //     if (p_err_code->err_code_bit.cp_err == 1)
+//    //         vTaskDelay(2000);
+//    //     p_err_code->err_code_bit.cp_ground_err = p_err_code->err_code_bit.cp_voltage_err = p_err_code->err_code_bit.cp_err = 0;
+//    // }
 
-    if (p_err_code->err_code_bit.cp_err == 1)
-        return;
+//    if (p_err_code->err_code_bit.cp_err == 1)
+//        return;
 
 /**********************************************************************/
 	//枪温故障
@@ -1091,30 +1091,30 @@ static void err_state_monitor(void)
     // return;
 
 /**********************************************************************/
-    /* 网络断连 E019  实时 */
-   if (charge_data_info.connect_flag == 0)
-   {
-       p_net_err_code->net_err_code_bit.net_disconn_err = 1;
-   }
-   else
-   {
-       p_net_err_code->net_err_code_bit.net_disconn_err = 0;
-   }
+//    /* 网络断连 E019  实时 */
+//   if (charge_data_info.connect_flag == 0)
+//   {
+//       p_net_err_code->net_err_code_bit.net_disconn_err = 1;
+//   }
+//   else
+//   {
+//       p_net_err_code->net_err_code_bit.net_disconn_err = 0;
+//   }
 /**********************************************************************/
-    /* 4G故障 E007  实时*/
-    if (net_connect_err > 10)
-    {
-        p_net_err_code->net_err_code_bit.iot_err = 1;
-    }
-    else
-    {
-        p_net_err_code->net_err_code_bit.iot_err = 0;
-    }
+//    /* 4G故障 E007  实时*/
+//    if (net_connect_err > 10)
+//    {
+//        p_net_err_code->net_err_code_bit.iot_err = 1;
+//    }
+//    else
+//    {
+//        p_net_err_code->net_err_code_bit.iot_err = 0;
+//    }
 
-    if(p_net_err_code->net_err_code_bit.iot_err == 1)
-    {
-        net_connect_err = 0;
-    }
+//    if(p_net_err_code->net_err_code_bit.iot_err == 1)
+//    {
+//        net_connect_err = 0;
+//    }
 /**********************************************************************/
 }
 
