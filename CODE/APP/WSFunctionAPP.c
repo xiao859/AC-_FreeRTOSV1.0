@@ -6,7 +6,7 @@
  */
 
 #include "WSFuntionAPP.h"
-#include "driver_uart2.h"
+#include "driver_uart5.h"
 #include "GlobalDataStruct.h"
 #include "SEGGER_RTT.h"
 #include "FreeRTOS.h"
@@ -186,7 +186,7 @@ int8_t Protocol_SendFrame(uint8_t type, uint8_t *data, uint16_t data_len)
     }
 
     // 发送到UART2
-    driver_uart2_write(frame_buf, frame_len);
+    driver_uart5_write(frame_buf, frame_len);
     SEGGER_RTT_printf(0, "Send protocol frame: type=0x%02X, len=%d\r\n", type, frame_len);
     return 0;
 }
@@ -254,9 +254,9 @@ static void protocol_recv_task(void *pvParameters)
     while (1)
     {
         // 从UART2接收数据
-        if (uart2_message_queue_get((uint32_t *)&gt_uart2_rcv_data, portMAX_DELAY) == pdPASS)
+        if (uart5_message_queue_get((uint32_t *)&gt_uart5_rcv_data, portMAX_DELAY) == pdPASS)
         {
-            if (parse_protocol_frame(gt_uart2_rcv_data.data, gt_uart2_rcv_data.length, &recv_frame) == 0)
+            if (parse_protocol_frame(gt_uart5_rcv_data.data, gt_uart5_rcv_data.length, &recv_frame) == 0)
             {
                 // 解析成功、放入队列
                 if (xQueueSend(protocol_rx_queue, &recv_frame, 0) != pdPASS)

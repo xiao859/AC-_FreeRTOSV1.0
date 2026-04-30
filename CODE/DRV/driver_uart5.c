@@ -56,7 +56,7 @@ void driver_uart5_init(unsigned int baudrate)
     GPIO_InitStruct.Pin=GPIO_PIN_8;
     GPIO_InitPeripheral(GPIOB, &GPIO_InitStruct);
 
-    GPIO_InitStruct.GPIO_Mode=GPIO_Mode_IN_FLOATING; // GPIO_Mode_IPU
+    GPIO_InitStruct.GPIO_Mode=GPIO_Mode_IPU; // GPIO_Mode_IN_FLOATING
     GPIO_InitStruct.GPIO_Speed=GPIO_Speed_50MHz;
     GPIO_InitStruct.Pin=GPIO_PIN_9;
     GPIO_InitPeripheral(GPIOB, &GPIO_InitStruct);
@@ -71,10 +71,10 @@ void driver_uart5_init(unsigned int baudrate)
     USART_InitStruct.WordLength=USART_WL_8B;
     USART_Init(UART5, &USART_InitStruct);
 
-    //初始化中断，使能usart2的中断，抢占和响应优先级都给1
+    // 配置UART5中断：优先级0，抢占优先级0（高于FreeRTOS最高优先级限制）
     NVIC_InitType NV_InitStruct;
     NV_InitStruct.NVIC_IRQChannel=UART5_IRQn;
-    NV_InitStruct.NVIC_IRQChannelPreemptionPriority=3;
+    NV_InitStruct.NVIC_IRQChannelPreemptionPriority=0;  // 改为0，确保不被FreeRTOS屏蔽
     NV_InitStruct.NVIC_IRQChannelSubPriority=0;
 	NV_InitStruct.NVIC_IRQChannelCmd=ENABLE;
     NVIC_Init(&NV_InitStruct);
@@ -99,12 +99,11 @@ void driver_uart5_init(unsigned int baudrate)
 	DMA_RequestRemap(DMA1_REMAP_UART5_RX, DMA1, DMA1_CH6, ENABLE);
 
 	DMA_EnableChannel(DMA1_CH6, ENABLE);
-	// 使能UART5的DMA接收和IDLE帧中断
+	// 使能UART5的DMA接收
 	USART_EnableDMA(UART5, USART_DMAREQ_RX, ENABLE);
 
+	// 重要：只使能IDLE中断，不要同时使能RXDNE中断（与DMA冲突）
 	USART_ConfigInt(UART5, USART_INT_IDLEF, ENABLE);
-//开启串口中断 
-USART_ConfigInt(UART5,USART_INT_RXDNE,ENABLE);//输入寄存器非空
 
 	USART_Enable(UART5, ENABLE);
 
@@ -119,7 +118,6 @@ USART_ConfigInt(UART5,USART_INT_RXDNE,ENABLE);//输入寄存器非空
         // 创建互斥信号量失败
         while(1);
     }
-		//NVIC_SetPendingIRQ(UART5_IRQn);
 }
 
 
@@ -141,23 +139,19 @@ void driver_uart5_write(uint8_t *data, uint16_t length)
 
 void UART5_IRQHandler(void)
 {
-	// 调试：标记进入中断
-	SEGGER_RTT_printf(0, "UART5_IRQHandler entered\r\n");
-
+	// 无条件进入标记
+	static uint32_t isr_count = 0;
+	isr_count++;
+	
 	// 检测UART5 IDLE中断（标志帧接收完成）
 	if(USART_GetIntStatus(UART5, USART_INT_IDLEF) != RESET)
 	{
-		SEGGER_RTT_printf(0, "IDLE interrupt detected\r\n");
+		SEGGER_RTT_printf(0, "[ISR %d] IDLE detected\r\n", isr_count);
+
 		// 先读取数据清除IDLE标志（这个顺序很关键）
 		USART_ReceiveData(UART5);
 		// 然后清除中断标志
 		USART_ClrIntPendingBit(UART5, USART_INT_IDLEF);
-
-		// 调试：打印DMA接收到的原始数据前10字节
-		for(int i=0;i<10;i++)
-		{
-		    SEGGER_RTT_printf(0,"DMA%02X\r\n ", gt_uart5_databuf[i]);
-		}
 
 		// 禁用DMA通道，防止继续接收
 		DMA_EnableChannel(DMA1_CH6, DISABLE);

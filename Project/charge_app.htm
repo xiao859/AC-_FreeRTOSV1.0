@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\charge_app.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\charge_app.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Thu Apr 30 13:49:18 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Thu Apr 30 14:20:06 2026
 <BR><P>
 <H3>Maximum Stack Usage =       2664 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -484,13 +484,13 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;driver_gpio_write
 <LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;driver_gpio_init
 <LI><a href="#[148]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;driver_flash_init_extfalsh
-<LI><a href="#[2e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadID
 <LI><a href="#[2f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadBuffer
 <LI><a href="#[2ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WritePage
 <LI><a href="#[2ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ChipErase
 <LI><a href="#[2ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_EraseSector
 <LI><a href="#[2eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WaitForWriteEnd
 <LI><a href="#[2ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WriteEnable
+<LI><a href="#[2e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadID
 </UL>
 
 <P><STRONG><a name="[3e7]"></a>GPIO_SetBitsHigh16</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, n32g45x_gpio.o(.text), UNUSED)
@@ -498,13 +498,13 @@ Global Symbols
 <P><STRONG><a name="[27d]"></a>GPIO_ResetBits</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, n32g45x_gpio.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;driver_gpio_write
 <LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;driver_gpio_init
-<LI><a href="#[2e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadID
 <LI><a href="#[2f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadBuffer
 <LI><a href="#[2ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WritePage
 <LI><a href="#[2ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ChipErase
 <LI><a href="#[2ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_EraseSector
 <LI><a href="#[2eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WaitForWriteEnd
 <LI><a href="#[2ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WriteEnable
+<LI><a href="#[2e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadID
 </UL>
 
 <P><STRONG><a name="[3e8]"></a>GPIO_WriteBit</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, n32g45x_gpio.o(.text), UNUSED)
@@ -4145,7 +4145,7 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xQueueGenericReceive
 </UL>
 
-<P><STRONG><a name="[144]"></a>driver_uart5_init</STRONG> (Thumb, 326 bytes, Stack size 80 bytes, driver_uart5.o(.text))
+<P><STRONG><a name="[144]"></a>driver_uart5_init</STRONG> (Thumb, 312 bytes, Stack size 80 bytes, driver_uart5.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 192<LI>Call Chain = driver_uart5_init &rArr; xQueueCreateMutex &rArr; xQueueGenericSend &rArr; prvCopyDataToQueue &rArr; xTaskPriorityDisinherit
 </UL>
 <BR>[Calls]<UL><LI><a href="#[285]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_Init
@@ -4175,8 +4175,8 @@ Global Symbols
 <LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xQueueGenericSend
 </UL>
 
-<P><STRONG><a name="[41]"></a>UART5_IRQHandler</STRONG> (Thumb, 166 bytes, Stack size 16 bytes, driver_uart5.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 384<LI>Call Chain = UART5_IRQHandler &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
+<P><STRONG><a name="[41]"></a>UART5_IRQHandler</STRONG> (Thumb, 150 bytes, Stack size 8 bytes, driver_uart5.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 376<LI>Call Chain = UART5_IRQHandler &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[290]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_ClrIntPendingBit
 <LI><a href="#[28f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_GetIntStatus
@@ -4647,13 +4647,13 @@ Global Symbols
 <LI><a href="#[2e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SPI_I2S_ReceiveData
 <LI><a href="#[2e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SPI_I2S_TransmitData
 </UL>
-<BR>[Called By]<UL><LI><a href="#[2e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadID
-<LI><a href="#[2f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadBuffer
+<BR>[Called By]<UL><LI><a href="#[2f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadBuffer
 <LI><a href="#[2ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WritePage
 <LI><a href="#[2ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ChipErase
 <LI><a href="#[2ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_EraseSector
 <LI><a href="#[2eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WaitForWriteEnd
 <LI><a href="#[2ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_WriteEnable
+<LI><a href="#[2e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sFLASH_ReadID
 </UL>
 
 <P><STRONG><a name="[2e9]"></a>sFLASH_ReadID</STRONG> (Thumb, 74 bytes, Stack size 24 bytes, driver_extflash.o(.text), UNUSED)
