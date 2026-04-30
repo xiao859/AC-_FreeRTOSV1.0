@@ -139,7 +139,7 @@ extern uint32_t SystemCoreClock;
 routine that makes calls to interrupt safe FreeRTOS API functions.  Do not call
 interrupt safe freertos api functions from any interrupt that has a higher
 priority than this! (higher priorities are lower numeric values. */
-#define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY   2
+#define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY   6
 
 /* interrupt priorities used by the kernel port layer itself */
 #define configKERNEL_INTERRUPT_PRIORITY                ( configLIBRARY_LOWEST_INTERRUPT_PRIORITY << (8 - configPRIO_BITS) )
