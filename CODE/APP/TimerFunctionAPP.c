@@ -2,6 +2,7 @@
 #include "GlobalDataStruct.h"
 #include "MeterFunctionAPP.h"
 #include "EVSFunctionAPP.h"
+#include "WSFuntionAPP.h"
 
 TimerHandle_t timer1_handle = 0;
 
@@ -42,6 +43,8 @@ static void timer1Callback(TimerHandle_t xTimer)
 		charge_cnt_flag = 0;
 		exitflash_para.c_count++;
 	}
+	
+//	Protocol_SendFrame(1,10000);
 }
 
 

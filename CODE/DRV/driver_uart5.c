@@ -1,34 +1,67 @@
 #include "driver_uart5.h"
+#include "ring_buffer.h"
+#include "at_command.h"
+#include "FreeRTOS.h"
+#include "semphr.h"
+#include "SEGGER_RTT.h"
 
-uint8_t gt_uart5_buf[UART5_RX_SIZE];
+uint8_t gt_uart5_databuf[UART5_RX_SIZE];
 uint8_t gt_uart5_buf_len;
 
 ts_uart5_data gt_uart5_rcv_data;
 
-#if 0
+
+
+SemaphoreHandle_t xUart5Mutex;
+
+QueueHandle_t uart5_message_queue;
+
+
+void uart5_message_queue_create(void)
+{
+	// åˆ›å»ºé˜Ÿåˆ—ï¼Œå­˜æ”¾æŒ‡å‘ts_uart5_dataçš„æŒ‡é’ˆ
+	uart5_message_queue = xQueueCreate(4, sizeof(ts_uart5_data *));//
+}
+
+// ä»UART5ä¸­æ–­ä¸­å‘é€æ•°æ®æŒ‡é’ˆåˆ°é˜Ÿåˆ—
+BaseType_t uart5_message_queue_put(ts_uart5_data *pvBuffer, TickType_t xTicksToWait)
+{
+    // ISRä¸­å‘é€é˜Ÿåˆ—æ¶ˆæ¯ï¼Œéœ€è¦è¿”å›æ˜¯å¦å”¤é†’é«˜ä¼˜å…ˆçº§ä»»åŠ¡æ ‡å¿—
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    (void)xTicksToWait;
+	return xQueueSendFromISR(uart5_message_queue, &pvBuffer, &xHigherPriorityTaskWoken);
+}
+
+// ä»é˜Ÿåˆ—æ¥æ”¶UART5æ•°æ®æŒ‡é’ˆ
+BaseType_t uart5_message_queue_get(ts_uart5_data **pvBuffer, TickType_t xTicksToWait)
+{
+	return xQueueReceive(uart5_message_queue, pvBuffer, xTicksToWait);
+}
+
+
 void driver_uart5_init(unsigned int baudrate)
 {
-    //´ò¿ªGPIOBºÍUSART2£¬AFµÄÊ±ÖÓ
+    // ä½¿èƒ½GPIOBã€UART5å’ŒDMA1æ—¶é’Ÿ
     RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_AFIO, ENABLE);
     RCC_EnableAPB1PeriphClk(RCC_APB1_PERIPH_UART5, ENABLE);
     RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_GPIOB, ENABLE);
-	RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_DMA1, ENABLE);
+    RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_DMA1, ENABLE);
 
 	GPIO_ConfigPinRemap(GPIO_RMP3_UART5, ENABLE);
 
-    //GPIO³õÊ¼»¯£¬PB4(TX)¸´ÓÃÍÆÍìÊä³ö,PB5(RX)ÉÏÀ­ÊäÈë,
+    // GPIOåˆå§‹åŒ–ï¼šPB8(TX)æ¨æŒ½è¾“å‡ºï¼ŒPB9(RX)æµ®ç©ºè¾“å…¥
     GPIO_InitType GPIO_InitStruct;
     GPIO_InitStruct.GPIO_Mode=GPIO_Mode_AF_PP;
     GPIO_InitStruct.GPIO_Speed=GPIO_Speed_50MHz;
     GPIO_InitStruct.Pin=GPIO_PIN_8;
     GPIO_InitPeripheral(GPIOB, &GPIO_InitStruct);
-    
+
     GPIO_InitStruct.GPIO_Mode=GPIO_Mode_IN_FLOATING; // GPIO_Mode_IPU
     GPIO_InitStruct.GPIO_Speed=GPIO_Speed_50MHz;
     GPIO_InitStruct.Pin=GPIO_PIN_9;
     GPIO_InitPeripheral(GPIOB, &GPIO_InitStruct);
 
-    //usart³õÊ¼»¯£¬Ê¹ÄÜTXºÍRX£¬²¨ÌØÂÊÓÉº¯Êı²ÎÊı¸ø£¬ÎŞÓ²¼şÁ÷¿ØÖÆ£¬ÎŞÆæÅ¼£¬Í£Ö¹Î»1£¬×Ö³¤8Î»
+    // UART5ä¸²å£åˆå§‹åŒ–ï¼š115200æ³¢ç‰¹ç‡ï¼Œ8ä½æ•°æ®ï¼Œ1åœæ­¢ä½ï¼Œæ— æ ¡éªŒ
     USART_InitType USART_InitStruct;
     USART_InitStruct.Mode=USART_MODE_TX | USART_MODE_RX;
     USART_InitStruct.BaudRate=baudrate;
@@ -38,22 +71,20 @@ void driver_uart5_init(unsigned int baudrate)
     USART_InitStruct.WordLength=USART_WL_8B;
     USART_Init(UART5, &USART_InitStruct);
 
-    //³õÊ¼»¯ÖĞ¶Ï£¬Ê¹ÄÜusart2µÄÖĞ¶Ï£¬ÇÀÕ¼ºÍÏìÓ¦ÓÅÏÈ¼¶¶¼¸ø1
+    //åˆå§‹åŒ–ä¸­æ–­ï¼Œä½¿èƒ½usart2çš„ä¸­æ–­ï¼ŒæŠ¢å å’Œå“åº”ä¼˜å…ˆçº§éƒ½ç»™1
     NVIC_InitType NV_InitStruct;
     NV_InitStruct.NVIC_IRQChannel=UART5_IRQn;
     NV_InitStruct.NVIC_IRQChannelPreemptionPriority=3;
     NV_InitStruct.NVIC_IRQChannelSubPriority=0;
 	NV_InitStruct.NVIC_IRQChannelCmd=ENABLE;
     NVIC_Init(&NV_InitStruct);
-	
-	
-	
+
     DMA_InitType DMA_InitStructure;
 
-    /* USARTy_Tx_DMA_Channel (triggered by USARTy Tx event) Config */
-    DMA_DeInit(DMA1_CH8);
-    DMA_InitStructure.PeriphAddr     = (UART5_BASE + 0x04);
-    DMA_InitStructure.MemAddr        = (uint32_t)g_rcvDataBuf;
+    // DMA1é€šé“6é…ç½®ï¼Œç”¨äºUART5æ¥æ”¶ï¼ˆä»UART5ä¸²å£å¯„å­˜å™¨è¯»å…¥å†…å­˜ï¼‰
+    DMA_DeInit(DMA1_CH6);
+    DMA_InitStructure.PeriphAddr     = (uint32_t)&UART5->DAT;
+    DMA_InitStructure.MemAddr        = (uint32_t)gt_uart5_databuf;
     DMA_InitStructure.Direction      = DMA_DIR_PERIPH_SRC;
     DMA_InitStructure.BufSize        = UART5_RX_SIZE;
     DMA_InitStructure.PeriphInc      = DMA_PERIPH_INC_DISABLE;
@@ -63,126 +94,88 @@ void driver_uart5_init(unsigned int baudrate)
     DMA_InitStructure.CircularMode   = DMA_MODE_NORMAL;
     DMA_InitStructure.Priority       = DMA_PRIORITY_HIGH;
     DMA_InitStructure.Mem2Mem        = DMA_M2M_DISABLE;
-    DMA_Init(DMA1_CH8, &DMA_InitStructure);
-	
-	DMA_EnableChannel(DMA1_CH8, ENABLE);
-	USART_EnableDMA(UART5, USART_DMAREQ_RX, ENABLE);
-	USART_ConfigInt(UART5, USART_INT_IDLEF, ENABLE);
+    DMA_Init(DMA1_CH6, &DMA_InitStructure);
 
-	USART_Enable(UART5,ENABLE);
+	DMA_RequestRemap(DMA1_REMAP_UART5_RX, DMA1, DMA1_CH6, ENABLE);
+
+	DMA_EnableChannel(DMA1_CH6, ENABLE);
+	// ä½¿èƒ½UART5çš„DMAæ¥æ”¶å’ŒIDLEå¸§ä¸­æ–­
+	USART_EnableDMA(UART5, USART_DMAREQ_RX, ENABLE);
+
+	USART_ConfigInt(UART5, USART_INT_IDLEF, ENABLE);
+//å¼€å¯ä¸²å£ä¸­æ–­ 
+USART_ConfigInt(UART5,USART_INT_RXDNE,ENABLE);//è¾“å…¥å¯„å­˜å™¨éç©º
+
+	USART_Enable(UART5, ENABLE);
+
+    uart5_message_queue_create();
+    if (uart5_message_queue == NULL) {
+        // åˆ›å»ºæ¶ˆæ¯é˜Ÿåˆ—å¤±è´¥
+        while(1);
+    }
+
+    xUart5Mutex = xSemaphoreCreateMutex();
+    if (xUart5Mutex == NULL) {
+        // åˆ›å»ºäº’æ–¥ä¿¡å·é‡å¤±è´¥
+        while(1);
+    }
+		//NVIC_SetPendingIRQ(UART5_IRQn);
 }
 
+
+void driver_uart5_write(uint8_t *data, uint16_t length)
+{
+    // è·å–äº’æ–¥ä¿¡å·é‡ï¼Œä¿è¯å‘é€çº¿ç¨‹å®‰å…¨
+    if (xSemaphoreTake(xUart5Mutex, portMAX_DELAY) == pdTRUE)
+    {
+        for(int i = 0; i < length; i++)
+        {
+            USART_SendData(UART5, data[i]);
+            while(RESET == USART_GetFlagStatus(UART5, USART_FLAG_TXDE));
+        }
+        // é‡Šæ”¾äº’æ–¥ä¿¡å·é‡
+        xSemaphoreGive(xUart5Mutex);
+    }
+}
+
+
 void UART5_IRQHandler(void)
-{	
+{
+	// è°ƒè¯•ï¼šæ ‡è®°è¿›å…¥ä¸­æ–­
+	SEGGER_RTT_printf(0, "UART5_IRQHandler entered\r\n");
+
+	// æ£€æµ‹UART5 IDLEä¸­æ–­ï¼ˆæ ‡å¿—å¸§æ¥æ”¶å®Œæˆï¼‰
 	if(USART_GetIntStatus(UART5, USART_INT_IDLEF) != RESET)
 	{
-//		UART5->STS;
-//		UART5->DAT;	
-		
+		SEGGER_RTT_printf(0, "IDLE interrupt detected\r\n");
+		// å…ˆè¯»å–æ•°æ®æ¸…é™¤IDLEæ ‡å¿—ï¼ˆè¿™ä¸ªé¡ºåºå¾ˆå…³é”®ï¼‰
+		USART_ReceiveData(UART5);
+		// ç„¶åæ¸…é™¤ä¸­æ–­æ ‡å¿—
 		USART_ClrIntPendingBit(UART5, USART_INT_IDLEF);
-		USART_ReceiveData(UART5);	
-		
-		DMA_EnableChannel(DMA1_CH8, DISABLE);
-			
-		gt_uart5_rcv_data.length = UART5_RX_SIZE - DMA_GetCurrDataCounter(DMA1_CH8);
-		memcpy(gt_uart5_rcv_data.data, g_rcvDataBuf, gt_uart5_rcv_data.length);
-		memset(g_rcvDataBuf, 0, sizeof(g_rcvDataBuf));
-		gt_uart5_rcv_data.flag = 1;	
 
-		DMA_SetCurrDataCounter(DMA1_CH8, UART5_RX_SIZE);
-		DMA_EnableChannel(DMA1_CH8, ENABLE);	
-	}
-}
+		// è°ƒè¯•ï¼šæ‰“å°DMAæ¥æ”¶åˆ°çš„åŸå§‹æ•°æ®å‰10å­—èŠ‚
+		for(int i=0;i<10;i++)
+		{
+		    SEGGER_RTT_printf(0,"DMA%02X\r\n ", gt_uart5_databuf[i]);
+		}
 
-void driver_uart5_write(uint8_t *data, uint8_t length)
-{
-	for(int i = 0; i < length; i++)
-	{
-		USART_SendData(UART5, data[i]);
-		while(RESET == USART_GetFlagStatus(UART5, USART_FLAG_TXDE));
-	}
-}
-#endif
+		// ç¦ç”¨DMAé€šé“ï¼Œé˜²æ­¢ç»§ç»­æ¥æ”¶
+		DMA_EnableChannel(DMA1_CH6, DISABLE);
 
+		// å»¶æ—¶ä¿è¯DMAå®Œå…¨åœæ­¢
+		for(volatile int i = 0; i < 50; i++);
 
-void driver_uart5_init(unsigned int baudrate)
-{
-    //´ò¿ªGPIOBºÍUSART2£¬AFµÄÊ±ÖÓ
-    RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_AFIO, ENABLE);
-    RCC_EnableAPB1PeriphClk(RCC_APB1_PERIPH_UART5, ENABLE);
-    RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_GPIOB, ENABLE);
-	RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_DMA1, ENABLE);
-
-	GPIO_ConfigPinRemap(GPIO_RMP3_UART5, ENABLE);
-
-    //GPIO³õÊ¼»¯£¬PB4(TX)¸´ÓÃÍÆÍìÊä³ö,PB5(RX)ÉÏÀ­ÊäÈë,
-    GPIO_InitType GPIO_InitStruct;
-    GPIO_InitStruct.GPIO_Mode=GPIO_Mode_AF_PP;
-    GPIO_InitStruct.GPIO_Speed=GPIO_Speed_50MHz;
-    GPIO_InitStruct.Pin=GPIO_PIN_8;
-    GPIO_InitPeripheral(GPIOB, &GPIO_InitStruct);
-    
-    GPIO_InitStruct.GPIO_Mode=GPIO_Mode_IN_FLOATING; // GPIO_Mode_IPU
-    GPIO_InitStruct.GPIO_Speed=GPIO_Speed_50MHz;
-    GPIO_InitStruct.Pin=GPIO_PIN_9;
-    GPIO_InitPeripheral(GPIOB, &GPIO_InitStruct);
-
-    //usart³õÊ¼»¯£¬Ê¹ÄÜTXºÍRX£¬²¨ÌØÂÊÓÉº¯Êı²ÎÊı¸ø£¬ÎŞÓ²¼şÁ÷¿ØÖÆ£¬ÎŞÆæÅ¼£¬Í£Ö¹Î»1£¬×Ö³¤8Î»
-    USART_InitType USART_InitStruct;
-    USART_InitStruct.Mode=USART_MODE_TX | USART_MODE_RX;
-    USART_InitStruct.BaudRate=baudrate;
-    USART_InitStruct.HardwareFlowControl=USART_HFCTRL_NONE;
-    USART_InitStruct.Parity=USART_PE_NO;
-    USART_InitStruct.StopBits=USART_STPB_1;
-    USART_InitStruct.WordLength=USART_WL_8B;
-    USART_Init(UART5, &USART_InitStruct);
-
-    //³õÊ¼»¯ÖĞ¶Ï£¬Ê¹ÄÜusart2µÄÖĞ¶Ï£¬ÇÀÕ¼ºÍÏìÓ¦ÓÅÏÈ¼¶¶¼¸ø1
-    NVIC_InitType NV_InitStruct;
-    NV_InitStruct.NVIC_IRQChannel=UART5_IRQn;
-    NV_InitStruct.NVIC_IRQChannelPreemptionPriority=3;
-    NV_InitStruct.NVIC_IRQChannelSubPriority=0;
-	NV_InitStruct.NVIC_IRQChannelCmd=ENABLE;
-    NVIC_Init(&NV_InitStruct);
-	
-	USART_Enable(UART5,ENABLE);
-	
-	USART_ConfigInt(UART5,USART_INT_RXDNE,ENABLE);
-	USART_ConfigInt(UART5, USART_INT_IDLEF, ENABLE);
-}
-
-void driver_uart5_write(uint8_t *data, uint8_t length)
-{
-	for(int i = 0; i < length; i++)
-	{
-		USART_SendData(UART5, data[i]);
-		while(RESET == USART_GetFlagStatus(UART5, USART_FLAG_TXDE));
-	}
-}
-
-void UART5_IRQHandler(void)
-{
-	if (USART_GetIntStatus(UART5, USART_INT_RXDNE) != RESET)
-    {		
-		USART_ClrIntPendingBit(UART5,USART_FLAG_RXDNE);
-		gt_uart5_buf[gt_uart5_buf_len++] = USART_ReceiveData(UART5);
-		
-		if(gt_uart5_buf_len >= sizeof(gt_uart5_buf))
-			gt_uart5_buf_len = 0;
-    }	
-	
-    // ÅĞ¶ÏÊÇ·ñÊÇ½ÓÊÕ¿ÕÏĞÖĞ¶Ï
-    else if (USART_GetIntStatus(UART5, USART_INT_IDLEF) != RESET)
-    {
-		gt_uart5_rcv_data.length = gt_uart5_buf_len;
-		memcpy(gt_uart5_rcv_data.data, gt_uart5_buf, UART5_RX_SIZE);
+		// è®¡ç®—å®é™…æ¥æ”¶æ•°æ®é•¿åº¦å¹¶å¤åˆ¶åˆ°ç»“æ„ä½“
+		gt_uart5_rcv_data.length = UART5_RX_SIZE - DMA_GetCurrDataCounter(DMA1_CH6);
+		memcpy(gt_uart5_rcv_data.data, gt_uart5_databuf, gt_uart5_rcv_data.length);
+		memset(gt_uart5_databuf, 0, sizeof(gt_uart5_databuf));
 		gt_uart5_rcv_data.flag = 1;
-		
-		memset(gt_uart5_buf, 0, UART5_RX_SIZE);
-		gt_uart5_buf_len = 0;
-		
-		USART_ClrIntPendingBit(UART5, USART_INT_IDLEF);
-		USART_ReceiveData(UART5);	
-    }
+
+        // å‘é˜Ÿåˆ—å‘é€æ¥æ”¶æ•°æ®ç»“æ„ä½“çš„åœ°å€
+        uart5_message_queue_put(&gt_uart5_rcv_data, 0);
+		// é‡æ–°è®¾ç½®DMAè®¡æ•°å™¨å¹¶é‡æ–°å¯åŠ¨DMAæ¥æ”¶
+		DMA_SetCurrDataCounter(DMA1_CH6, UART5_RX_SIZE);
+		DMA_EnableChannel(DMA1_CH6, ENABLE);
+	}
 }
 

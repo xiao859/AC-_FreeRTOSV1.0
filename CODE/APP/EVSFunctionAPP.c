@@ -424,7 +424,7 @@ static void EVSFunctionAppTask(void * pvParameters)
     {
         //driver_pwm_value(get_pwm_value(charge_data_info.demand_cur));	//·¢ËÍpwm
         EVSFunctionAppFunction();
-        cp_value_task();
+        //cp_value_task();
         charing_ka_task();
         vTaskDelay(5);
     }

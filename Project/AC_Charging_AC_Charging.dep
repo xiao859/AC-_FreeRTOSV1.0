@@ -1,7 +1,7 @@
 Dependencies for Project 'AC_Charging', Target 'AC_Charging': (DO NOT MODIFY !)
 CompilerVersion: 5060750::V5.06 update 6 (build 750)::.\ARMCC
 F (..\STARTUP\startup_n32g45x.s)(0x69490BD8)(--cpu Cortex-M4.fp.sp -g --apcs=interwork --pd "__MICROLIB SETA 1"-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device--pd "__UVISION_VERSION SETA 538" --pd "N32G45X SETA 1" --pd "N32G452 SETA 1" --pd "USE_STDPERIPH_DRIVER SETA 1"--list .\listings\startup_n32g45x.lst --xref -o .\startup_n32g45x.o --depend .\startup_n32g45x.d)
-F (..\CMSIS\DEVICE\system_n32g45x.c)(0x67C81AA0)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\system_n32g45x.o --omf_browse .\system_n32g45x.crf --depend .\system_n32g45x.d)
+F (..\CMSIS\DEVICE\system_n32g45x.c)(0x67C81AA0)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\system_n32g45x.o --omf_browse .\system_n32g45x.crf --depend .\system_n32g45x.d)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -39,7 +39,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_gpio.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_gpio.o --omf_browse .\n32g45x_gpio.crf --depend .\n32g45x_gpio.d)
+F (..\FWLB\StdLIB\Src\n32g45x_gpio.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_gpio.o --omf_browse .\n32g45x_gpio.crf --depend .\n32g45x_gpio.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_gpio.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -77,7 +77,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_rcc.c)(0x6486D180)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_rcc.o --omf_browse .\n32g45x_rcc.crf --depend .\n32g45x_rcc.d)
+F (..\FWLB\StdLIB\Src\n32g45x_rcc.c)(0x6486D180)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_rcc.o --omf_browse .\n32g45x_rcc.crf --depend .\n32g45x_rcc.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_rcc.h)(0x64490E78)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -115,7 +115,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_dma.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_dma.o --omf_browse .\n32g45x_dma.crf --depend .\n32g45x_dma.d)
+F (..\FWLB\StdLIB\Src\n32g45x_dma.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_dma.o --omf_browse .\n32g45x_dma.crf --depend .\n32g45x_dma.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_dma.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -153,7 +153,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_usart.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_usart.o --omf_browse .\n32g45x_usart.crf --depend .\n32g45x_usart.d)
+F (..\FWLB\StdLIB\Src\n32g45x_usart.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_usart.o --omf_browse .\n32g45x_usart.crf --depend .\n32g45x_usart.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -191,7 +191,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_tim.h)(0x68C293E6)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\misc.c)(0x6486D180)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\misc.o --omf_browse .\misc.crf --depend .\misc.d)
+F (..\FWLB\StdLIB\Src\misc.c)(0x6486D180)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\misc.o --omf_browse .\misc.crf --depend .\misc.d)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -229,7 +229,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_tim.h)(0x68C293E6)
 I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_adc.c)(0x64490E78)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_adc.o --omf_browse .\n32g45x_adc.crf --depend .\n32g45x_adc.d)
+F (..\FWLB\StdLIB\Src\n32g45x_adc.c)(0x64490E78)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_adc.o --omf_browse .\n32g45x_adc.crf --depend .\n32g45x_adc.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_adc.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -267,7 +267,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_tim.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_tim.o --omf_browse .\n32g45x_tim.crf --depend .\n32g45x_tim.d)
+F (..\FWLB\StdLIB\Src\n32g45x_tim.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_tim.o --omf_browse .\n32g45x_tim.crf --depend .\n32g45x_tim.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_tim.h)(0x68C293E6)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -305,7 +305,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_flash.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_flash.o --omf_browse .\n32g45x_flash.crf --depend .\n32g45x_flash.d)
+F (..\FWLB\StdLIB\Src\n32g45x_flash.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_flash.o --omf_browse .\n32g45x_flash.crf --depend .\n32g45x_flash.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_flash.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -343,7 +343,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_spi.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_spi.o --omf_browse .\n32g45x_spi.crf --depend .\n32g45x_spi.d)
+F (..\FWLB\StdLIB\Src\n32g45x_spi.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_spi.o --omf_browse .\n32g45x_spi.crf --depend .\n32g45x_spi.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_spi.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -381,7 +381,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_rtc.c)(0x64490E78)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_rtc.o --omf_browse .\n32g45x_rtc.crf --depend .\n32g45x_rtc.d)
+F (..\FWLB\StdLIB\Src\n32g45x_rtc.c)(0x64490E78)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_rtc.o --omf_browse .\n32g45x_rtc.crf --depend .\n32g45x_rtc.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_rtc.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -419,7 +419,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_iwdg.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_iwdg.o --omf_browse .\n32g45x_iwdg.crf --depend .\n32g45x_iwdg.d)
+F (..\FWLB\StdLIB\Src\n32g45x_iwdg.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_iwdg.o --omf_browse .\n32g45x_iwdg.crf --depend .\n32g45x_iwdg.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_iwdg.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -457,7 +457,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_bkp.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_bkp.o --omf_browse .\n32g45x_bkp.crf --depend .\n32g45x_bkp.d)
+F (..\FWLB\StdLIB\Src\n32g45x_bkp.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_bkp.o --omf_browse .\n32g45x_bkp.crf --depend .\n32g45x_bkp.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_bkp.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -495,7 +495,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_pwr.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_pwr.o --omf_browse .\n32g45x_pwr.crf --depend .\n32g45x_pwr.d)
+F (..\FWLB\StdLIB\Src\n32g45x_pwr.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_pwr.o --omf_browse .\n32g45x_pwr.crf --depend .\n32g45x_pwr.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_pwr.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -533,7 +533,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_dbg.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_dbg.o --omf_browse .\n32g45x_dbg.crf --depend .\n32g45x_dbg.d)
+F (..\FWLB\StdLIB\Src\n32g45x_dbg.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_dbg.o --omf_browse .\n32g45x_dbg.crf --depend .\n32g45x_dbg.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_dbg.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -571,7 +571,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\FWLB\StdLIB\Src\n32g45x_exti.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_exti.o --omf_browse .\n32g45x_exti.crf --depend .\n32g45x_exti.d)
+F (..\FWLB\StdLIB\Src\n32g45x_exti.c)(0x64268838)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_exti.o --omf_browse .\n32g45x_exti.crf --depend .\n32g45x_exti.d)
 I (..\FWLB\StdLIB\Inc\n32g45x_exti.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -609,7 +609,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\User\main.c)(0x6954E6B2)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\main.o --omf_browse .\main.crf --depend .\main.d)
+F (..\User\main.c)(0x69F2C29E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\main.o --omf_browse .\main.crf --depend .\main.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -662,7 +662,7 @@ I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\User\systick.h)(0x65966FB4)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
-F (..\User\n32g45x_it.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_it.o --omf_browse .\n32g45x_it.crf --depend .\n32g45x_it.d)
+F (..\User\n32g45x_it.c)(0x69F2E6F0)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\n32g45x_it.o --omf_browse .\n32g45x_it.crf --depend .\n32g45x_it.d)
 I (..\User\n32g45x_it.h)(0x64268838)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -721,7 +721,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portmacro.h)(0x63B4E82C)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
-F (..\User\systick.c)(0x67D03590)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\systick.o --omf_browse .\systick.crf --depend .\systick.d)
+F (..\User\systick.c)(0x67D03590)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\systick.o --omf_browse .\systick.crf --depend .\systick.d)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -760,7 +760,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\User\systick.h)(0x65966FB4)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\croutine.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\croutine.o --omf_browse .\croutine.crf --depend .\croutine.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\croutine.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\croutine.o --omf_browse .\croutine.crf --depend .\croutine.d)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -773,7 +773,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\croutine.h)(0x63B4E82A)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\event_groups.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\event_groups.o --omf_browse .\event_groups.crf --depend .\event_groups.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\event_groups.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\event_groups.o --omf_browse .\event_groups.crf --depend .\event_groups.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
@@ -788,7 +788,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\timers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\event_groups.h)(0x63B4E82A)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\list.c)(0x68C0CCB8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\list.o --omf_browse .\list.crf --depend .\list.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\list.c)(0x68C0CCB8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\list.o --omf_browse .\list.crf --depend .\list.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
@@ -800,7 +800,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\deprecated_definitions.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portmacro.h)(0x63B4E82C)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\port.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\port.o --omf_browse .\port.crf --depend .\port.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\port.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\port.o --omf_browse .\port.crf --depend .\port.d)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -812,7 +812,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portmacro.h)(0x63B4E82C)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\queue.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\queue.o --omf_browse .\queue.crf --depend .\queue.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\queue.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\queue.o --omf_browse .\queue.crf --depend .\queue.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -827,7 +827,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\queue.h)(0x63B4E82A)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\tasks.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\tasks.o --omf_browse .\tasks.crf --depend .\tasks.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\tasks.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\tasks.o --omf_browse .\tasks.crf --depend .\tasks.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -843,7 +843,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\timers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\StackMacros.h)(0x63B4E82A)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\timers.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\timers.o --omf_browse .\timers.crf --depend .\timers.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\timers.c)(0x63B4E82C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\timers.o --omf_browse .\timers.crf --depend .\timers.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
@@ -858,7 +858,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\queue.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\timers.h)(0x63B4E82A)
-F (..\ThirdLIB\FreeRTOS-8.2.3\Src\heap_4.c)(0x63B4E82A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\heap_4.o --omf_browse .\heap_4.crf --depend .\heap_4.d)
+F (..\ThirdLIB\FreeRTOS-8.2.3\Src\heap_4.c)(0x63B4E82A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\heap_4.o --omf_browse .\heap_4.crf --depend .\heap_4.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
@@ -871,7 +871,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portmacro.h)(0x63B4E82C)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
-F (..\CODE\APP\MainAPP.c)(0x69E71845)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\mainapp.o --omf_browse .\mainapp.crf --depend .\mainapp.d)
+F (..\CODE\APP\MainAPP.c)(0x69F19CC1)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\mainapp.o --omf_browse .\mainapp.crf --depend .\mainapp.d)
 I (..\CODE\APP\MainApp.h)(0x67D52B4A)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -942,7 +942,7 @@ I (..\CODE\APP\WSFuntionAPP.h)(0x69E74C5F)
 I (..\CODE\DRV\driver_gpio.h)(0x67CFE8EA)
 I (..\CODE\DRV\driver_uart2.h)(0x6985BC9C)
 I (..\CODE\DRV\driver_uart4.h)(0x68CF4C7E)
-I (..\CODE\DRV\driver_uart5.h)(0x67D3D61A)
+I (..\CODE\DRV\driver_uart5.h)(0x69F2C1A8)
 I (..\CODE\DRV\driver_uart7.h)(0x68CD0588)
 I (..\CODE\DRV\driver_adc.h)(0x69AB95D0)
 I (..\CODE\DRV\driver_pwm.h)(0x67D180B6)
@@ -957,7 +957,7 @@ I (..\CODE\FUN\HDL_WS2812B.h)(0x699F986A)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\SYS\delay.h)(0x68FF31E6)
-F (..\CODE\APP\MiscCtrlApp.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\miscctrlapp.o --omf_browse .\miscctrlapp.crf --depend .\miscctrlapp.d)
+F (..\CODE\APP\MiscCtrlApp.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\miscctrlapp.o --omf_browse .\miscctrlapp.crf --depend .\miscctrlapp.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (..\CODE\APP\MiscCtrlApp.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\math.h)(0x5D9B3482)
@@ -1034,7 +1034,7 @@ I (..\CODE\DRV\driver_wdg.h)(0x67D2A3CA)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
-F (..\CODE\APP\NetFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\netfunctionapp.o --omf_browse .\netfunctionapp.crf --depend .\netfunctionapp.d)
+F (..\CODE\APP\NetFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\netfunctionapp.o --omf_browse .\netfunctionapp.crf --depend .\netfunctionapp.d)
 I (..\CODE\APP\NetFunctionAPP.h)(0x697BFE80)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
@@ -1117,7 +1117,7 @@ I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
 I (..\CODE\APP\sys_config.h)(0x69DC4230)
-F (..\CODE\APP\LEDFunctionAPP.c)(0x699F986A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\ledfunctionapp.o --omf_browse .\ledfunctionapp.crf --depend .\ledfunctionapp.d)
+F (..\CODE\APP\LEDFunctionAPP.c)(0x699F986A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\ledfunctionapp.o --omf_browse .\ledfunctionapp.crf --depend .\ledfunctionapp.d)
 I (..\CODE\APP\LEDFunctionAPP.h)(0x699F986A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
@@ -1177,13 +1177,13 @@ I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\timers.h)(0x63B4E82A)
 I (..\CODE\APP\sys_config.h)(0x69DC4230)
 I (..\CODE\FUN\HDL_WS2812B.h)(0x699F986A)
-F (..\CODE\APP\md5_crc.c)(0x69018508)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\md5_crc.o --omf_browse .\md5_crc.crf --depend .\md5_crc.d)
+F (..\CODE\APP\md5_crc.c)(0x69018508)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\md5_crc.o --omf_browse .\md5_crc.crf --depend .\md5_crc.d)
 I (..\CODE\APP\md5_crc.h)(0x69018612)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
-F (..\CODE\APP\ERRFunctionAPP.c)(0x69E70F86)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\errfunctionapp.o --omf_browse .\errfunctionapp.crf --depend .\errfunctionapp.d)
+F (..\CODE\APP\ERRFunctionAPP.c)(0x69E70F86)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\errfunctionapp.o --omf_browse .\errfunctionapp.crf --depend .\errfunctionapp.d)
 I (..\CODE\APP\ERRFunctionAPP.h)(0x690DA65A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CODE\APP\GlobalDataStruct.h)(0x6954E6B2)
@@ -1257,7 +1257,7 @@ I (..\CODE\APP\PlaftormProtocol_yun\charger_data_struct.h)(0x68FF2FDE)
 I (..\CODE\APP\PlaftormProtocol_yun\server_common.h)(0x694CABBC)
 I (..\CODE\DRV\driver_uart4.h)(0x68CF4C7E)
 I (..\CODE\DRV\driver_gpio.h)(0x67CFE8EA)
-F (..\CODE\APP\EVSFunctionAPP.c)(0x69E85B51)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\evsfunctionapp.o --omf_browse .\evsfunctionapp.crf --depend .\evsfunctionapp.d)
+F (..\CODE\APP\EVSFunctionAPP.c)(0x69F19D50)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\evsfunctionapp.o --omf_browse .\evsfunctionapp.crf --depend .\evsfunctionapp.d)
 I (..\CODE\APP\EVSFunctionAPP.h)(0x69DC4230)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -1328,7 +1328,7 @@ I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\APP\WSFuntionAPP.h)(0x69E74C5F)
 I (..\CODE\APP\sys_config.h)(0x69DC4230)
-F (..\CODE\APP\CardFunctionAPP.c)(0x69E85B5B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\cardfunctionapp.o --omf_browse .\cardfunctionapp.crf --depend .\cardfunctionapp.d)
+F (..\CODE\APP\CardFunctionAPP.c)(0x69E85B5B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\cardfunctionapp.o --omf_browse .\cardfunctionapp.crf --depend .\cardfunctionapp.d)
 I (..\CODE\APP\CardFunctionAPP.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -1403,7 +1403,7 @@ I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (D:\KEIL5\ARM\ARMCC\include\ctype.h)(0x5D9B348A)
 I (..\CODE\APP\sys_config.h)(0x69DC4230)
-F (..\CODE\APP\MeterFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\meterfunctionapp.o --omf_browse .\meterfunctionapp.crf --depend .\meterfunctionapp.d)
+F (..\CODE\APP\MeterFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\meterfunctionapp.o --omf_browse .\meterfunctionapp.crf --depend .\meterfunctionapp.d)
 I (..\CODE\APP\MeterFunctionAPP.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -1467,7 +1467,7 @@ I (..\CODE\APP\sys_config.h)(0x69DC4230)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
-F (..\CODE\APP\TimerFunctionAPP.c)(0x68CF4C7E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\timerfunctionapp.o --omf_browse .\timerfunctionapp.crf --depend .\timerfunctionapp.d)
+F (..\CODE\APP\TimerFunctionAPP.c)(0x69F1B13C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\timerfunctionapp.o --omf_browse .\timerfunctionapp.crf --depend .\timerfunctionapp.d)
 I (..\CODE\APP\TimerFunctionAPP.h)(0x67D3DCB8)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
 I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
@@ -1523,7 +1523,8 @@ I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\CODE\APP\MeterFunctionAPP.h)(0x694CABBC)
 I (..\CODE\APP\EVSFunctionAPP.h)(0x69DC4230)
-F (..\CODE\APP\LCDFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\lcdfunctionapp.o --omf_browse .\lcdfunctionapp.crf --depend .\lcdfunctionapp.d)
+I (..\CODE\APP\WSFuntionAPP.h)(0x69E74C5F)
+F (..\CODE\APP\LCDFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\lcdfunctionapp.o --omf_browse .\lcdfunctionapp.crf --depend .\lcdfunctionapp.d)
 I (..\CODE\APP\LCDFunctionAPP.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -1580,8 +1581,9 @@ I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\CODE\APP\TimerFunctionAPP.h)(0x67D3DCB8)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\timers.h)(0x63B4E82A)
 I (..\CODE\APP\MeterFunctionAPP.h)(0x694CABBC)
-I (..\CODE\DRV\driver_uart5.h)(0x67D3D61A)
+I (..\CODE\DRV\driver_uart5.h)(0x69F2C1A8)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\queue.h)(0x63B4E82A)
 I (..\CODE\DRV\driver_extflash.h)(0x68FF2FDE)
 I (..\CODE\DRV\driver_intflash.h)(0x67D27BEE)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
@@ -1590,7 +1592,7 @@ I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\APP\PlaftormProtocol_yun\charger_to_server.h)(0x694CABBC)
 I (..\CODE\APP\PlaftormProtocol_yun\server_common.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
-F (..\CODE\APP\GlobalDataStruct.c)(0x694CABBC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\globaldatastruct.o --omf_browse .\globaldatastruct.crf --depend .\globaldatastruct.d)
+F (..\CODE\APP\GlobalDataStruct.c)(0x694CABBC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\globaldatastruct.o --omf_browse .\globaldatastruct.crf --depend .\globaldatastruct.d)
 I (..\CODE\APP\GlobalDataStruct.h)(0x6954E6B2)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CODE\DRV\driver_rtc.h)(0x697175C6)
@@ -1642,7 +1644,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\APP\LeakFunctionAPP.c)(0x694CABBC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\leakfunctionapp.o --omf_browse .\leakfunctionapp.crf --depend .\leakfunctionapp.d)
+F (..\CODE\APP\LeakFunctionAPP.c)(0x694CABBC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\leakfunctionapp.o --omf_browse .\leakfunctionapp.crf --depend .\leakfunctionapp.d)
 I (..\CODE\APP\LeakFunctionAPP.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -1697,7 +1699,7 @@ I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\CODE\APP\GlobalDataStruct.h)(0x6954E6B2)
 I (..\CODE\DRV\driver_rtc.h)(0x697175C6)
 I (D:\KEIL5\ARM\ARMCC\include\time.h)(0x5D9B3482)
-F (..\CODE\APP\BlueFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\bluefunctionapp.o --omf_browse .\bluefunctionapp.crf --depend .\bluefunctionapp.d)
+F (..\CODE\APP\BlueFunctionAPP.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\bluefunctionapp.o --omf_browse .\bluefunctionapp.crf --depend .\bluefunctionapp.d)
 I (..\CODE\APP\BlueFunctionAPP.h)(0x697BFE80)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -1763,12 +1765,12 @@ I (..\CODE\DRV\driver_intflash.h)(0x67D27BEE)
 I (..\CODE\DRV\driver_extflash.h)(0x68FF2FDE)
 I (..\CODE\APP\BluetoothProtocol_yun\blue_common.h)(0x6954E6B2)
 I (..\CODE\APP\BluetoothProtocol_yun\blue_to_charger.h)(0x68EF00AA)
-F (..\CODE\APP\AES_Encrypt.c)(0x68DB8040)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\aes_encrypt.o --omf_browse .\aes_encrypt.crf --depend .\aes_encrypt.d)
+F (..\CODE\APP\AES_Encrypt.c)(0x68DB8040)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\aes_encrypt.o --omf_browse .\aes_encrypt.crf --depend .\aes_encrypt.d)
 I (..\CODE\APP\AES_Encrypt.h)(0x68DB8042)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 F (..\CODE\APP\sys_config.h)(0x69DC4230)()
-F (..\CODE\APP\WSFunctionAPP.c)(0x69E86053)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\wsfunctionapp.o --omf_browse .\wsfunctionapp.crf --depend .\wsfunctionapp.d)
+F (..\CODE\APP\WSFunctionAPP.c)(0x69F2CBBB)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\wsfunctionapp.o --omf_browse .\wsfunctionapp.crf --depend .\wsfunctionapp.d)
 I (..\CODE\APP\WSFuntionAPP.h)(0x69E74C5F)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
@@ -1829,7 +1831,7 @@ I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\APP\EVSFunctionAPP.h)(0x69DC4230)
 I (..\CODE\APP\PlaftormProtocol_yun/charger_data_struct.h)(0x68FF2FDE)
 I (..\CODE\APP\PlaftormProtocol_yun/server_common.h)(0x694CABBC)
-F (..\CODE\DRV\driver_gpio.c)(0x68CF4C7E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_gpio.o --omf_browse .\driver_gpio.crf --depend .\driver_gpio.d)
+F (..\CODE\DRV\driver_gpio.c)(0x68CF4C7E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_gpio.o --omf_browse .\driver_gpio.crf --depend .\driver_gpio.d)
 I (..\CODE\DRV\driver_gpio.h)(0x67CFE8EA)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -1870,7 +1872,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_uart2.c)(0x6985BC9C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart2.o --omf_browse .\driver_uart2.crf --depend .\driver_uart2.d)
+F (..\CODE\DRV\driver_uart2.c)(0x6985BC9C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart2.o --omf_browse .\driver_uart2.crf --depend .\driver_uart2.d)
 I (..\CODE\DRV\driver_uart2.h)(0x6985BC9C)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -1925,9 +1927,9 @@ I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\CODE\DRV\ring_buffer.h)(0x697BFE80)
 I (..\CODE\DRV\at_command.h)(0x697BFE80)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\semphr.h)(0x63B4E82A)
-F (..\CODE\DRV\ring_buffer.c)(0x68CF4C7E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\ring_buffer.o --omf_browse .\ring_buffer.crf --depend .\ring_buffer.d)
+F (..\CODE\DRV\ring_buffer.c)(0x68CF4C7E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\ring_buffer.o --omf_browse .\ring_buffer.crf --depend .\ring_buffer.d)
 I (..\CODE\DRV\ring_buffer.h)(0x697BFE80)
-F (..\CODE\DRV\at_command.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\at_command.o --omf_browse .\at_command.crf --depend .\at_command.d)
+F (..\CODE\DRV\at_command.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\at_command.o --omf_browse .\at_command.crf --depend .\at_command.d)
 I (..\CODE\DRV\at_command.h)(0x697BFE80)
 I (..\CODE\DRV\ring_buffer.h)(0x697BFE80)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -1991,7 +1993,7 @@ I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
-F (..\CODE\DRV\driver_uart4.c)(0x69490596)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart4.o --omf_browse .\driver_uart4.crf --depend .\driver_uart4.d)
+F (..\CODE\DRV\driver_uart4.c)(0x69490596)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart4.o --omf_browse .\driver_uart4.crf --depend .\driver_uart4.d)
 I (..\CODE\DRV\driver_uart4.h)(0x68CF4C7E)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -2042,12 +2044,23 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portmacro.h)(0x63B4E82C)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
-F (..\CODE\DRV\driver_uart5.c)(0x67D3D62A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart5.o --omf_browse .\driver_uart5.crf --depend .\driver_uart5.d)
-I (..\CODE\DRV\driver_uart5.h)(0x67D3D61A)
+F (..\CODE\DRV\driver_uart5.c)(0x69F2ED5A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart5.o --omf_browse .\driver_uart5.crf --depend .\driver_uart5.d)
+I (..\CODE\DRV\driver_uart5.h)(0x69F2C1A8)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOS.h)(0x68BFEF72)
+I (D:\KEIL5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\FreeRTOSConfig.h)(0x69DC4230)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\projdefs.h)(0x63B4E82A)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portable.h)(0x63B4E82A)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\deprecated_definitions.h)(0x63B4E82A)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portmacro.h)(0x63B4E82C)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\queue.h)(0x63B4E82A)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
 I (..\CMSIS\CORE\cmsis_version.h)(0x64268838)
@@ -2083,7 +2096,12 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_uart7.c)(0x67D167AE)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart7.o --omf_browse .\driver_uart7.crf --depend .\driver_uart7.d)
+I (..\CODE\DRV\ring_buffer.h)(0x697BFE80)
+I (..\CODE\DRV\at_command.h)(0x697BFE80)
+I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\semphr.h)(0x63B4E82A)
+I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
+I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
+F (..\CODE\DRV\driver_uart7.c)(0x67D167AE)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart7.o --omf_browse .\driver_uart7.crf --depend .\driver_uart7.d)
 I (..\CODE\DRV\driver_uart7.h)(0x68CD0588)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -2124,7 +2142,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_pwm.c)(0x67F7B430)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_pwm.o --omf_browse .\driver_pwm.crf --depend .\driver_pwm.d)
+F (..\CODE\DRV\driver_pwm.c)(0x67F7B430)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_pwm.o --omf_browse .\driver_pwm.crf --depend .\driver_pwm.d)
 I (..\CODE\DRV\driver_pwm.h)(0x67D180B6)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -2163,7 +2181,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_intflash.c)(0x67D27BFC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_intflash.o --omf_browse .\driver_intflash.crf --depend .\driver_intflash.d)
+F (..\CODE\DRV\driver_intflash.c)(0x67D27BFC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_intflash.o --omf_browse .\driver_intflash.crf --depend .\driver_intflash.d)
 I (..\CODE\DRV\driver_intflash.h)(0x67D27BEE)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -2202,7 +2220,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_rtc.c)(0x697175C6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_rtc.o --omf_browse .\driver_rtc.crf --depend .\driver_rtc.d)
+F (..\CODE\DRV\driver_rtc.c)(0x697175C6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_rtc.o --omf_browse .\driver_rtc.crf --depend .\driver_rtc.d)
 I (..\CODE\DRV\driver_rtc.h)(0x697175C6)
 I (D:\KEIL5\ARM\ARMCC\include\time.h)(0x5D9B3482)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
@@ -2253,7 +2271,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_wdg.c)(0x68FF31E6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_wdg.o --omf_browse .\driver_wdg.crf --depend .\driver_wdg.d)
+F (..\CODE\DRV\driver_wdg.c)(0x68FF31E6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_wdg.o --omf_browse .\driver_wdg.crf --depend .\driver_wdg.d)
 I (..\CODE\DRV\driver_wdg.h)(0x67D2A3CA)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -2292,7 +2310,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_uart3.c)(0x67D40F5A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart3.o --omf_browse .\driver_uart3.crf --depend .\driver_uart3.d)
+F (..\CODE\DRV\driver_uart3.c)(0x67D40F5A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart3.o --omf_browse .\driver_uart3.crf --depend .\driver_uart3.d)
 I (..\CODE\DRV\driver_uart3.h)(0x67D40F5A)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -2333,7 +2351,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_capture.c)(0x69E084CA)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_capture.o --omf_browse .\driver_capture.crf --depend .\driver_capture.d)
+F (..\CODE\DRV\driver_capture.c)(0x69E084CA)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_capture.o --omf_browse .\driver_capture.crf --depend .\driver_capture.d)
 I (..\CODE\DRV\driver_capture.h)(0x68FF31E6)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
@@ -2373,7 +2391,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_usart.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
-F (..\CODE\DRV\driver_adc.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_adc.o --omf_browse .\driver_adc.crf --depend .\driver_adc.d)
+F (..\CODE\DRV\driver_adc.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_adc.o --omf_browse .\driver_adc.crf --depend .\driver_adc.d)
 I (..\CODE\DRV\driver_adc.h)(0x69AB95D0)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -2423,7 +2441,7 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\portmacro.h)(0x63B4E82C)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
-F (..\CODE\DRV\driver_uart1.c)(0x68CF4C8E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart1.o --omf_browse .\driver_uart1.crf --depend .\driver_uart1.d)
+F (..\CODE\DRV\driver_uart1.c)(0x68CF4C8E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_uart1.o --omf_browse .\driver_uart1.crf --depend .\driver_uart1.d)
 I (..\CODE\DRV\driver_uart1.h)(0x69DC4230)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
@@ -2482,7 +2500,7 @@ I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\time.h)(0x5D9B3482)
 I (..\CODE\APP\GlobalDataStruct.h)(0x6954E6B2)
 I (..\CODE\DRV\driver_rtc.h)(0x697175C6)
-F (..\CODE\DRV\driver_extflash.c)(0x68FF31E6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_extflash.o --omf_browse .\driver_extflash.crf --depend .\driver_extflash.d)
+F (..\CODE\DRV\driver_extflash.c)(0x68FF31E6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\driver_extflash.o --omf_browse .\driver_extflash.crf --depend .\driver_extflash.d)
 I (..\CODE\DRV\driver_extflash.h)(0x68FF2FDE)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -2522,7 +2540,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 F (..\CODE\SYS\config_system.h)(0x67CA9DC8)()
-F (..\CODE\SYS\sys_delay.c)(0x68CF4C8E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\sys_delay.o --omf_browse .\sys_delay.crf --depend .\sys_delay.d)
+F (..\CODE\SYS\sys_delay.c)(0x68CF4C8E)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\sys_delay.o --omf_browse .\sys_delay.crf --depend .\sys_delay.d)
 I (..\CODE\SYS\sys_delay.h)(0x68CF4C8E)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
@@ -2562,7 +2580,7 @@ I (..\FWLB\StdLIB\Inc\n32g45x_wwdg.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\n32g45x_tsc.h)(0x64268838)
 I (..\FWLB\StdLIB\Inc\misc.h)(0x64268838)
 I (..\User\systick.h)(0x65966FB4)
-F (..\CODE\SYS\delay.c)(0x68EF00AA)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\delay.o --omf_browse .\delay.crf --depend .\delay.d)
+F (..\CODE\SYS\delay.c)(0x68EF00AA)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\delay.o --omf_browse .\delay.crf --depend .\delay.d)
 I (..\CODE\SYS\delay.h)(0x68FF31E6)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -2612,11 +2630,11 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
 F (..\CODE\DOC\log.txt)(0x67C65728)()
-F (..\CODE\FUN\AES_Encrypt_4G.c)(0x692D1F44)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\aes_encrypt_4g.o --omf_browse .\aes_encrypt_4g.crf --depend .\aes_encrypt_4g.d)
+F (..\CODE\FUN\AES_Encrypt_4G.c)(0x692D1F44)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\aes_encrypt_4g.o --omf_browse .\aes_encrypt_4g.crf --depend .\aes_encrypt_4g.d)
 I (..\CODE\FUN\AES_Encrypt_4G.h)(0x68FF2FDE)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
-F (..\CODE\FUN\HDL_WS2812B.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\hdl_ws2812b.o --omf_browse .\hdl_ws2812b.crf --depend .\hdl_ws2812b.d)
+F (..\CODE\FUN\HDL_WS2812B.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\hdl_ws2812b.o --omf_browse .\hdl_ws2812b.crf --depend .\hdl_ws2812b.d)
 I (..\CODE\FUN\HDL_WS2812B.h)(0x699F986A)
 I (..\CMSIS\DEVICE\n32g45x.h)(0x67C81640)
 I (..\CMSIS\CORE\core_cm4.h)(0x64268838)
@@ -2668,17 +2686,17 @@ I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\mpu_wrappers.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\task.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\list.h)(0x63B4E82A)
 I (D:\KEIL5\ARM\ARMCC\include\math.h)(0x5D9B3482)
-F (..\CODE\RTT\SEGGER_RTT.c)(0x59F341C8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\segger_rtt.o --omf_browse .\segger_rtt.crf --depend .\segger_rtt.d)
+F (..\CODE\RTT\SEGGER_RTT.c)(0x59F341C8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\segger_rtt.o --omf_browse .\segger_rtt.crf --depend .\segger_rtt.d)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
-F (..\CODE\RTT\SEGGER_RTT_printf.c)(0x63563D76)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\segger_rtt_printf.o --omf_browse .\segger_rtt_printf.crf --depend .\segger_rtt_printf.d)
+F (..\CODE\RTT\SEGGER_RTT_printf.c)(0x63563D76)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\segger_rtt_printf.o --omf_browse .\segger_rtt_printf.crf --depend .\segger_rtt_printf.d)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (D:\KEIL5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\stdarg.h)(0x5D9B348A)
 F (..\CODE\ReadME\ReadME.txt)(0x68CF4C7E)()
-F (..\CODE\APP\PlaftormProtocol_yun\server_common.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\server_common.o --omf_browse .\server_common.crf --depend .\server_common.d)
+F (..\CODE\APP\PlaftormProtocol_yun\server_common.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\server_common.o --omf_browse .\server_common.crf --depend .\server_common.d)
 I (..\CODE\APP\PlaftormProtocol_yun\server_common.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CODE\DRV\driver_rtc.h)(0x697175C6)
@@ -2751,7 +2769,7 @@ I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\SYS\delay.h)(0x68FF31E6)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
-F (..\CODE\APP\PlaftormProtocol_yun\charger_to_server.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\charger_to_server.o --omf_browse .\charger_to_server.crf --depend .\charger_to_server.d)
+F (..\CODE\APP\PlaftormProtocol_yun\charger_to_server.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\charger_to_server.o --omf_browse .\charger_to_server.crf --depend .\charger_to_server.d)
 I (..\CODE\APP\PlaftormProtocol_yun\charger_to_server.h)(0x694CABBC)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CODE\APP\PlaftormProtocol_yun\server_common.h)(0x694CABBC)
@@ -2818,7 +2836,7 @@ I (..\CODE\APP\LCDFunctionAPP.h)(0x694CABBC)
 I (..\CODE\FUN\AES_Encrypt_4G.h)(0x68FF2FDE)
 I (..\CODE\APP\sys_config.h)(0x69DC4230)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
-F (..\CODE\APP\PlaftormProtocol_yun\charger_data_struct.c)(0x69AB95D0)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\charger_data_struct.o --omf_browse .\charger_data_struct.crf --depend .\charger_data_struct.d)
+F (..\CODE\APP\PlaftormProtocol_yun\charger_data_struct.c)(0x69AB95D0)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\charger_data_struct.o --omf_browse .\charger_data_struct.crf --depend .\charger_data_struct.d)
 I (..\CODE\APP\PlaftormProtocol_yun\charger_data_struct.h)(0x68FF2FDE)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CODE\APP\PlaftormProtocol_yun\server_common.h)(0x694CABBC)
@@ -2880,7 +2898,7 @@ I (..\CODE\RTT\LOG.h)(0x69DC4230)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
-F (..\CODE\APP\PlaftormProtocol_yun\server_to_charger.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\server_to_charger.o --omf_browse .\server_to_charger.crf --depend .\server_to_charger.d)
+F (..\CODE\APP\PlaftormProtocol_yun\server_to_charger.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\server_to_charger.o --omf_browse .\server_to_charger.crf --depend .\server_to_charger.d)
 I (D:\KEIL5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
 I (D:\KEIL5\ARM\ARMCC\include\string.h)(0x5D9B3488)
 I (..\CODE\APP\PlaftormProtocol_yun\server_to_charger.h)(0x68FF2FDE)
@@ -2953,7 +2971,7 @@ I (..\CODE\APP\LEDFunctionAPP.h)(0x699F986A)
 I (..\CODE\RTT\SEGGER_RTT.h)(0x63563C84)
 I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
-F (..\CODE\APP\BluetoothProtocol_yun\blue_common.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\blue_common.o --omf_browse .\blue_common.crf --depend .\blue_common.d)
+F (..\CODE\APP\BluetoothProtocol_yun\blue_common.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\blue_common.o --omf_browse .\blue_common.crf --depend .\blue_common.d)
 I (..\CODE\APP\BluetoothProtocol_yun\blue_common.h)(0x6954E6B2)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CODE\DRV\driver_rtc.h)(0x697175C6)
@@ -3028,7 +3046,7 @@ I (..\CODE\RTT\SEGGER_RTT_Conf.h)(0x6405B3B6)
 I (..\CODE\APP\BlueFunctionAPP.h)(0x697BFE80)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\semphr.h)(0x63B4E82A)
 I (..\CODE\RTT\Log.h)(0x69DC4230)
-F (..\CODE\APP\BluetoothProtocol_yun\blue_to_charger.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\blue_to_charger.o --omf_browse .\blue_to_charger.crf --depend .\blue_to_charger.d)
+F (..\CODE\APP\BluetoothProtocol_yun\blue_to_charger.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\blue_to_charger.o --omf_browse .\blue_to_charger.crf --depend .\blue_to_charger.d)
 I (..\CODE\APP\BluetoothProtocol_yun\blue_to_charger.h)(0x68EF00AA)
 I (..\CODE\APP\BluetoothProtocol_yun\blue_common.h)(0x6954E6B2)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
@@ -3098,7 +3116,7 @@ I (..\CODE\APP\LEDFunctionAPP.h)(0x699F986A)
 I (..\CODE\APP\BlueFunctionAPP.h)(0x697BFE80)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\semphr.h)(0x63B4E82A)
 I (..\ThirdLIB\FreeRTOS-8.2.3\Inc\queue.h)(0x63B4E82A)
-F (..\CODE\APP\BluetoothProtocol_yun\charger_to_blue.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\charger_to_blue.o --omf_browse .\charger_to_blue.crf --depend .\charger_to_blue.d)
+F (..\CODE\APP\BluetoothProtocol_yun\charger_to_blue.c)(0x69DC4230)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork -I ..\CMSIS\CORE -I ..\CMSIS\DEVICE -I ..\FWLB\StdLIB\Inc -I ..\User -I ..\ThirdLIB\FreeRTOS-8.2.3\Inc -I ..\CODE\APP -I ..\CODE\BSP -I ..\CODE\CFG -I ..\CODE\FUN -I ..\CODE\SYS -I ..\CODE\DRV -I ..\CODE\RTT -I ..\CODE\APP\PlaftormProtocol_yun -I ..\CODE\APP\BluetoothProtocol_yun-ID:\KEIL5\ARM\Packs\Nationstech\N32G45x_DFP\1.3.0\firmware\CMSIS\device-D__UVISION_VERSION="538" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\charger_to_blue.o --omf_browse .\charger_to_blue.crf --depend .\charger_to_blue.d)
 I (..\CODE\APP\BluetoothProtocol_yun\charger_to_blue.h)(0x68FF2FDE)
 I (D:\KEIL5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
 I (..\CODE\APP\BluetoothProtocol_yun\blue_common.h)(0x6954E6B2)

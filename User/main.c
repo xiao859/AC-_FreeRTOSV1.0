@@ -11,7 +11,7 @@
  */
 int main(int argc, char **argv)
 { 
- 	SCB->VTOR = FLASH_BASE | 0x4000; 
+ //	SCB->VTOR = FLASH_BASE | 0x4000; 
  	__enable_irq();
 		
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_4);

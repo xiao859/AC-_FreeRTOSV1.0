@@ -35,7 +35,7 @@ void bluetooth_read_flash_data(void);
 static void MainAPPHardwareInit(void)
 {
 	driver_gpio_init();
-	driver_uart2_init(115200);  //网络
+	//driver_uart2_init(115200);  //网络
 	driver_uart3_init(115200);  //漏电
 	driver_uart4_init(4800);    //电表
 	driver_uart5_init(115200);	//屏幕
@@ -46,7 +46,7 @@ static void MainAPPHardwareInit(void)
 	driver_capture_init();
 //	driver_uart1_init(115200);  //蓝牙
     PWM_WS2812B_Init(WS2812B_ARR);
-	driver_wdg_init();
+//	driver_wdg_init();
 	delay_init();
 	
 	//SegPrintf("app start\r\n");
@@ -78,7 +78,7 @@ void MainAppInit(void)
 	CardFunctionAppInit();
   LEDFunctionAppInit();
 	TimerFunctionAppInit();
-	LCDFunctionAppInit();
+	//LCDFunctionAppInit();
 	LeakFunctionAppInit();
 	ErrFunctionAppInit();
 	//BlueFunctionAppInit();
