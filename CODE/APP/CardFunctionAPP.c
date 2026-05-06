@@ -216,7 +216,7 @@ static int8_t old_ret = -1; //记录上一次的刷卡状态
 // static uint32_t first_reset_time = 0;
 // static int reset_num = 0;
 
-uint8_t mastercard[16] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+uint8_t mastercard[16] = {0xdd,0x9e,0x1c,0x62,0x44,0x3a,0xda,0xca,0x68,0x96,0xd2,0x94,0x8c,0x80,0x3e,0x2a};//{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 
 static void card_ctrl_process(void)
 {
@@ -393,7 +393,7 @@ static void card_ctrl_process(void)
         {
             charge_data_info.mastercard_flag = 1;
             set_charge_mode(CHARGE_START_MODE_CARD);
-            uint16_t param = charge_data_info.default_demand_cur;  // 使用默认电流（单位1A）
+            uint16_t param = 15;//charge_data_info.default_demand_cur;  // 使用默认电流（单位1A）
             Protocol_SendControlRequest(2, param);  // action=2 表示限电流启动充电
             return;
         }

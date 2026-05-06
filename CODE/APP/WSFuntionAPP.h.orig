@@ -27,8 +27,10 @@ typedef enum
 // 控制请求 (0x11) - Client→Server 的数据格式
 typedef struct
 {
-    uint8_t action;         // 动作：1=限功率启动充电、2=限电流启动充电、3=桩复位、0=停止充电
-    uint16_t param;         // 参数：功率启动单位1W、电流启动单位1A
+   uint8_t action;         // 动作：1=限功率启动充电、2=限电流启动充电、3=桩复位、0=停止充电
+    uint8_t param_l;
+	uint8_t param_h;         // 参数：功率启动单位1W、电流启动单位1A
+  
 } ts_control_request_data;
 
 // 控制应答 (0x01) - Server→Client 的数据格式
@@ -89,11 +91,11 @@ typedef enum
 // errcode定义
 typedef enum
 {
-    WS_ERR_IDLE    = 0x00,   // 无故障
-    WS_ERR_CP   = 0x01,   // 准备充电
-    WS_STOP_CHARG   = 0x02,   // 充电中
-	  WS_ERR_TIMEOUT = 0x03,
-} te_ws_status;
+    WS_ERR_IDLE     = 0x00,   // 无故障
+    WS_ERR_CP       = 0x01,   // 接触不良或cp错
+    WS_STOP_CHARG   = 0x02,   // 停止充电
+    WS_ERR_TIMEOUT  = 0x03,   // 应答超时
+} te_ws_errcode;
 
 //函数声明
 void ProtocolHandler_Init(void);
@@ -109,5 +111,5 @@ uint8_t Protocol_GetControlRequestStatus(void);
 
 extern uint8_t self_check_done;
 extern te_ws_status ws_heart_status;
-
+extern te_ws_errcode ws_err_code;
 #endif

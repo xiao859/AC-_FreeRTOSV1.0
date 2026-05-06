@@ -1,12 +1,12 @@
 /**
  * @file WSFunctionAPP.c
- * @brief ÉÏº£ÍòÊ¤ĞÂÄÜÔ´miniPCIEÓëÄÜÍ¨´®¿ÚÍ¨ĞÅĞ­Òé´¦Àí
+ * @brief ä¸Šæµ·ä¸‡èƒœæ–°èƒ½æºminiPCIEä¸èƒ½é€šä¸²å£é€šä¿¡åè®®å¤„ç†
  * @author Generated
  * @date 2026-04-16
  */
 
 #include "WSFuntionAPP.h"
-#include "driver_uart2.h"
+#include "driver_uart5.h"
 #include "GlobalDataStruct.h"
 #include "SEGGER_RTT.h"
 #include "FreeRTOS.h"
@@ -16,88 +16,90 @@
 #include "EVSFunctionAPP.h"
 #include "PlaftormProtocol_yun/charger_data_struct.h"
 
-// È«¾Ö±äÁ¿
+/* å…¨å±€å˜é‡ */
 static QueueHandle_t protocol_rx_queue = NULL;
 static TaskHandle_t protocol_send_task_handle = NULL;
 static TaskHandle_t protocol_recv_task_handle = NULL;
+
 uint8_t self_check_done = 0;
 static TickType_t self_check_start_tick = 0;
 te_ws_status ws_heart_status = {WS_STATUS_IDLE};
 te_ws_errcode ws_err_code = {WS_ERR_IDLE};
 
-// º¯ÊıÉùÃ÷
+/* é™æ€å‡½æ•° */
 static uint8_t calculate_checksum(uint8_t *data, uint16_t length);
-static int8_t pack_protocol_frame(uint8_t type, uint8_t *data, uint16_t data_len, uint8_t *frame_buf,
-                                  uint16_t *frame_len);
-static int8_t parse_protocol_frame(uint8_t *recv_buf, uint16_t recv_len, ts_protocol_frame *frame);
+static int8_t pack_protocol_frame(uint8_t type, uint8_t *data, uint16_t data_len, 
+                                   uint8_t *frame_buf, uint16_t *frame_len);
+static int8_t parse_protocol_frame(uint8_t *recv_buf, uint16_t recv_len, 
+                                    ts_protocol_frame *frame);
 static void protocol_send_task(void *pvParameters);
 static void protocol_recv_task(void *pvParameters);
 
-/**
- * @brief ³õÊ¼»¯Ğ­Òé´¦ÀíÆ÷
- */
+/* åˆå§‹åŒ–åè®®å¤„ç†æ¨¡å— */
 void ProtocolHandler_Init(void)
 {
-    // ´´½¨½ÓÊÕ¶ÓÁĞ
+    SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Starting initialization...\r\n");
+    
     protocol_rx_queue = xQueueCreate(10, sizeof(ts_protocol_frame));
 
     if (protocol_rx_queue == NULL)
     {
-        SEGGER_RTT_printf(0, "Protocol RX Queue create failed!\r\n");
+        SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Protocol RX Queue create FAILED!\r\n");
         return;
     }
+    
+    SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Protocol RX Queue created OK\r\n");
 
-    // ´´½¨·¢ËÍÈÎÎñ
-    xTaskCreate(protocol_send_task, "ProtocolSend", 512, NULL, 2, &protocol_send_task_handle);
-    // ´´½¨½ÓÊÕÈÎÎñ
-    xTaskCreate(protocol_recv_task, "ProtocolRecv", 512, NULL, 3, &protocol_recv_task_handle);
-    // Ö´ĞĞ×Ô²âÊÔ
-    //    Protocol_SelfTest();
-    SEGGER_RTT_printf(0, "Protocol Handler initialized\r\n");
+    BaseType_t ret1 = xTaskCreate(protocol_send_task, "ProtocolSend", 512, NULL, 2, &protocol_send_task_handle);
+    BaseType_t ret2 = xTaskCreate(protocol_recv_task, "ProtocolRecv", 512, NULL, 1, &protocol_recv_task_handle);
+
+    if (ret1 == pdPASS)
+        SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Send task created OK (priority=2)\r\n");
+    else
+        SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Send task create FAILED!\r\n");
+
+    if (ret2 == pdPASS)
+        SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Recv task created OK (priority=1)\r\n");
+    else
+        SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Recv task create FAILED!\r\n");
+
+    SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Protocol Handler initialization complete!\r\n");
 }
 
-/**
- * @brief ºÍĞ£Ñé¼ÆËã
- */
+/* è®¡ç®—æ ¡éªŒå’Œ */
 static uint8_t calculate_checksum(uint8_t *data, uint16_t length)
 {
     uint8_t checksum = 0;
-
     for (uint16_t i = 0; i < length; i++)
     {
         checksum += data[i];
     }
-
     return checksum;
 }
 
-/**
- * @brief ´ò°üĞ­ÒéÖ¡
- * Ö¡¸ñÊ½£ºÖ¡Í·(2) | ³¤¶È(2) | ÀàĞÍ(1) | Êı¾İ(N) | Ğ£Ñé(1)
- */
-static int8_t pack_protocol_frame(uint8_t type, uint8_t *data, uint16_t data_len, uint8_t *frame_buf,
-                                  uint16_t *frame_len)
+/* æ‰“åŒ…åè®®å¸§ */
+/* å¸§æ ¼å¼: å¸§å¤´(2B) | é•¿åº¦(2B) | ç±»å‹(1B) | æ•°æ®(NB) | æ ¡éªŒ(1B) */
+static int8_t pack_protocol_frame(uint8_t type, uint8_t *data, uint16_t data_len, 
+                                   uint8_t *frame_buf, uint16_t *frame_len)
 {
-    if (data_len > PROTOCOL_MAX_FRAME_LEN - 6)   // 6 = head(2) + length(2) + type(1) + checksum(1)
-    {
-        return -1; // Êı¾İ¹ı³¤
-    }
+    if (data_len > PROTOCOL_MAX_FRAME_LEN - 6)
+        return -1;
 
     uint16_t offset = 0;
     uint8_t checksum_data[256];
     uint16_t checksum_len = 0;
-    // Ö¡Í·
+
     frame_buf[offset++] = PROTOCOL_FRAME_HEAD1;
     frame_buf[offset++] = PROTOCOL_FRAME_HEAD2;
-    // ³¤¶È = ÀàĞÍ(1) + Êı¾İ(N)
+
     uint16_t total_len = 1 + data_len;
-    frame_buf[offset++] = (total_len >> 8) & 0xFF;
-    frame_buf[offset++] = total_len & 0xFF;
-    // ÀàĞÍÓò
+    // å°ç«¯åºï¼šä½å­—èŠ‚åœ¨å‰ï¼Œé«˜å­—èŠ‚åœ¨å
+    frame_buf[offset++] = total_len & 0xFF;           // ä½å­—èŠ‚
+    frame_buf[offset++] = (total_len >> 8) & 0xFF;    // é«˜å­—èŠ‚
+
     frame_buf[offset++] = type;
     checksum_data[checksum_len++] = type;
 
-    // Êı¾İÄÚÈİ
     if (data_len > 0)
     {
         memcpy(&frame_buf[offset], data, data_len);
@@ -106,75 +108,58 @@ static int8_t pack_protocol_frame(uint8_t type, uint8_t *data, uint16_t data_len
         checksum_len += data_len;
     }
 
-    // ºÍĞ£Ñé£¨¶ÔÀàĞÍºÍÊı¾İÇóºÍ£©
     uint8_t checksum = calculate_checksum(checksum_data, checksum_len);
     frame_buf[offset++] = checksum;
     *frame_len = offset;
     return 0;
 }
 
-/**
- * @brief ½âÎöĞ­ÒéÖ¡
- * Ö¡¸ñÊ½£ºÖ¡Í·(2) | ³¤¶È(2) | ÀàĞÍ(1) | Êı¾İ(N) | Ğ£Ñé(1)
- */
-static int8_t parse_protocol_frame(uint8_t *recv_buf, uint16_t recv_len, ts_protocol_frame *frame)
+/* è§£æåè®®å¸§ */
+/* å¸§æ ¼å¼: å¸§å¤´(2B) | é•¿åº¦(2B) | ç±»å‹(1B) | æ•°æ®(NB) | æ ¡éªŒ(1B) */
+static int8_t parse_protocol_frame(uint8_t *recv_buf, uint16_t recv_len, 
+                                    ts_protocol_frame *frame)
 {
-    if (recv_len < 6)   // ×îĞ¡Ö¡³¤¶È£ºÍ·(2) + ³¤¶È(2) + ÀàĞÍ(1) + Ğ£Ñé(1)
-    {
-        return -1; // Êı¾İÌ«¶Ì
-    }
+    if (recv_len < 6)
+        return -1;
 
-    // ¼ì²éÖ¡Í·
     if (recv_buf[0] != PROTOCOL_FRAME_HEAD1 || recv_buf[1] != PROTOCOL_FRAME_HEAD2)
-    {
-        return -1; // Ö¡Í·´íÎó
-    }
+        return -1;
 
     frame->head1 = recv_buf[0];
     frame->head2 = recv_buf[1];
-    // »ñÈ¡³¤¶È
-    frame->length = (recv_buf[2] << 8) | recv_buf[3];
+    // å°ç«¯åºï¼šrecv_buf[2]æ˜¯ä½å­—èŠ‚ï¼Œrecv_buf[3]æ˜¯é«˜å­—èŠ‚
+    frame->length = recv_buf[2] | ((uint16_t)recv_buf[3] << 8);
 
-    // ÑéÖ¤×Ü³¤¶È£ºÍ·(2) + ³¤¶È(2) + ³¤¶ÈÖµ + Ğ£Ñé(1)
-    if (frame->length + 5 != recv_len)
-    {
-        return -1; // ³¤¶È²»Æ¥Åä
-    }
+    if (frame->length + 4 != recv_len)
+        return -1;
 
-    // »ñÈ¡ÀàĞÍºÍÊı¾İ
     frame->type = recv_buf[4];
-    uint16_t data_len = frame->length - 1; // ³¤¶È°üÀ¨ÀàĞÍ£¬ËùÒÔÊı¾İ³¤¶È = ³¤¶È - 1
+    uint16_t data_len = frame->length - 1;
 
     if (data_len > 0)
-    {
         memcpy(frame->data, &recv_buf[5], data_len);
-    }
 
-    // ºÍĞ£ÑéÑéÖ¤
     frame->checksum = recv_buf[recv_len - 1];
-    // ¼ÆËãĞ£ÑéºÍ£¨ÀàĞÍ + Êı¾İ£©
+    
     uint8_t checksum_data[256];
     checksum_data[0] = frame->type;
 
     if (data_len > 0)
-    {
         memcpy(&checksum_data[1], frame->data, data_len);
-    }
 
     uint8_t calc_checksum = calculate_checksum(checksum_data, 1 + data_len);
 
     if (calc_checksum != frame->checksum)
     {
-        SEGGER_RTT_printf(0, "Checksum failed: calc=0x%02X, recv=0x%02X\r\n", calc_checksum, frame->checksum);
-        return -1; // Ğ£ÑéÊ§°Ü
+        SEGGER_RTT_printf(0, "Checksum failed: calc=0x%02X, recv=0x%02X\r\n", 
+                          calc_checksum, frame->checksum);
+        return -1;
     }
 
     return 0;
 }
 
-/**
- * @brief ·¢ËÍĞ­ÒéÖ¡
- */
+/* å‘é€åè®®å¸§ */
 int8_t Protocol_SendFrame(uint8_t type, uint8_t *data, uint16_t data_len)
 {
     uint8_t frame_buf[PROTOCOL_MAX_FRAME_LEN];
@@ -186,123 +171,141 @@ int8_t Protocol_SendFrame(uint8_t type, uint8_t *data, uint16_t data_len)
         return -1;
     }
 
-    // ·¢ËÍµ½UART2
-    driver_uart2_write(frame_buf, frame_len);
-    SEGGER_RTT_printf(0, "Send protocol frame: type=0x%02X, len=%d\r\n", type, frame_len);
+    driver_uart5_write(frame_buf, frame_len);
+    SEGGER_RTT_printf(0, "Send frame: type=0x%02X, len=%d\r\n", type, frame_len);
     return 0;
 }
 
-/**
- * @brief ·¢Æğ¿ØÖÆÇëÇó
- * @param action ¿ØÖÆ¶¯×÷
- * @param param ²ÎÊıÖµ
- * @return 0=³É¹¦, -1=Ê§°Ü£¨ÒÑÓĞÇëÇó´ı´¦Àí£©
- */
+/* æ¥æ”¶åè®®å¸§ */
+int8_t Protocol_ReceiveFrame(void *frame, TickType_t timeout)
+{
+    ts_protocol_frame *recv_frame = (ts_protocol_frame *)frame;
+    if (xQueueReceive(protocol_rx_queue, recv_frame, timeout) == pdPASS)
+        return 0;
+    return -1;
+}
+
+/* å‘é€æ§åˆ¶è¯·æ±‚ */
 int8_t Protocol_SendControlRequest(uint8_t action, uint16_t param)
 {
     if (control_request_state.pending)
     {
         SEGGER_RTT_printf(0, "Control request already pending\r\n");
-        return -1; // ÒÑÓĞÇëÇó´ı´¦Àí
+        return -1;
     }
 
     control_request_state.pending = 1;
     control_request_state.action = action;
     control_request_state.param = param;
-    control_request_state.last_send_time = 0; // Á¢¼´·¢ËÍ
+    control_request_state.last_send_time = 0;
     control_request_state.retry_count = 0;
     control_request_state.response_received = 0;
     control_request_state.response_result = 0;
-    SEGGER_RTT_printf(0, "Control request initiated: action=%d, param=%d\r\n", action, param);
+    SEGGER_RTT_printf(0, "Control request: action=%d, param=%d\r\n", action, param);
     return 0;
 }
 
-/**
- * @brief »ñÈ¡¿ØÖÆÇëÇó×´Ì¬
- * @return 0=ÎŞÇëÇó, 1=·¢ËÍÖĞ, 2=³É¹¦, 3=Ê§°Ü, 4=³¬Ê±
- */
+/* è·å–æ§åˆ¶è¯·æ±‚çŠ¶æ€ */
 uint8_t Protocol_GetControlRequestStatus(void)
 {
     if (!control_request_state.pending)
-    {
-        return 0; // ÎŞÇëÇó
-    }
+        return 0;
 
     if (control_request_state.response_received)
-    {
-        return (control_request_state.response_result == 1) ? 2 : 3; // ³É¹¦»òÊ§°Ü
-    }
+        return (control_request_state.response_result == 1) ? 2 : 3;
 
-    // ¼ì²éÊÇ·ñ³¬Ê± (1Ãë)
     if ((xTaskGetTickCount() - control_request_state.last_send_time) >= pdMS_TO_TICKS(1000))
     {
-        control_request_state.pending = 0; // Çå³ıÇëÇó
+        control_request_state.pending = 0;
         SEGGER_RTT_printf(0, "Control request timeout\r\n");
-        return 4; // ³¬Ê±
+        return 4;
     }
 
-    return 1; // ·¢ËÍÖĞ
+    return 1;
 }
 
-/**
- * @brief Ğ­Òé½ÓÊÕÈÎÎñ
- * ½ÓÊÕ¿ØÖÆÓ¦´ğ¡¢ĞÄÌøÇëÇó
- */
+/* è·å–è¿æ¥çŠ¶æ€ */
+uint8_t Protocol_GetConnectStatus(void)
+{
+    return charge_data_info.connect_flag;
+}
+
+/* é‡ç½®åè®®çŠ¶æ€ */
+void Protocol_Reset(void)
+{
+    charge_data_info.connect_flag = 0;
+}
+
+/* è‡ªæ£€å‡½æ•° */
+void Protocol_SelfTest(void)
+{
+    SEGGER_RTT_printf(0, "Self test started\r\n");
+}
+
+/* æ¥æ”¶ä»»åŠ¡ */
 static void protocol_recv_task(void *pvParameters)
 {
     ts_protocol_frame recv_frame;
+    ts_uart5_data uart5_frame;  // ç›´æ¥æ¥æ”¶å®Œæ•´çš„å¸§æ•°æ®ç»“æ„ä½“
+
+    SEGGER_RTT_printf(0, "[recv_task] Task created and running\r\n");
 
     while (1)
     {
-        // ´ÓUART2½ÓÊÕÊı¾İ
-        if (uart2_message_queue_get((uint32_t *)&gt_uart2_rcv_data, portMAX_DELAY) == pdPASS)
-        {
-            if (parse_protocol_frame(gt_uart2_rcv_data.data, gt_uart2_rcv_data.length, &recv_frame) == 0)
-            {
-                // ½âÎö³É¹¦¡¢·ÅÈë¶ÓÁĞ
-                if (xQueueSend(protocol_rx_queue, &recv_frame, 0) != pdPASS)
-                {
-                    SEGGER_RTT_printf(0, "Protocol RX queue full\r\n");
-                }
+        SEGGER_RTT_printf(0, "[recv_task] Waiting for UART5 queue...\r\n");
+        // ä»é˜Ÿåˆ—æ¥æ”¶å®Œæ•´çš„å¸§æ•°æ®ï¼ˆä¸æ˜¯æŒ‡é’ˆï¼‰
+        // ä½¿ç”¨ 5000ms è¶…æ—¶è€Œä¸æ˜¯ portMAX_DELAYï¼Œä¾¿äºè¯Šæ–­é—®é¢˜
+        BaseType_t queue_result = uart5_message_queue_get(&uart5_frame, pdMS_TO_TICKS(500));
+        
+        if (queue_result != pdPASS) {
+            SEGGER_RTT_printf(0, "[recv_task] Queue timeout (no data received in 5000ms)\r\n");
+            continue;
+        }
+        
+        SEGGER_RTT_printf(0, "[recv_task] Queue received! data len=%d\r\n", uart5_frame.length);
 
-                // ´¦Àí²»Í¬ÀàĞÍµÄÖ¡
-                switch (recv_frame.type)
+        // è§£æåè®®å¸§ï¼šuart5_frameåŒ…å«å®Œæ•´çš„å¸§æ•°æ®
+        if (parse_protocol_frame(uart5_frame.data, uart5_frame.length, &recv_frame) == 0)
+        {
+            if (xQueueSend(protocol_rx_queue, &recv_frame, 0) != pdPASS)
+            {
+                SEGGER_RTT_printf(0, "RX queue full\r\n");
+            }
+
+            switch (recv_frame.type)
+            {
+            case CMD_CONTROL_RESPONSE:
                 {
-                case CMD_CONTROL_RESPONSE:
-                {
-                    // ¿ØÖÆÓ¦´ğ (0x01) - ·şÎñÆ÷ÏìÓ¦¿ØÖÆÇëÇó
                     if (recv_frame.length >= 3)
                     {
-                        ts_control_response_data *resp = (ts_control_response_data *)recv_frame.data;
-                        SEGGER_RTT_printf(0, "Control response received: action=0x%02X, response=0x%02X, error=0x%02X\r\n",
-                                          resp->action, resp->response, resp->error_code);
+                        ts_control_response_data *resp = 
+                            (ts_control_response_data *)recv_frame.data;
+                        SEGGER_RTT_printf(0, "Ctrl resp: action=0x%02X res=0x%02X\r\n",
+                                          resp->action, resp->response);
 
-                        // ¼ì²éÊÇ·ñÆ¥Åäµ±Ç°´ı´¦ÀíµÄÇëÇó
-                        if (control_request_state.pending && control_request_state.action == resp->action)
+                        if (control_request_state.pending && 
+                            control_request_state.action == resp->action)
                         {
                             control_request_state.response_received = 1;
                             control_request_state.response_result = resp->response;
-control_request_state.action=resp->action;
-                            if (control_request_state.response_result != 1)
-                            {
-                                ws_err_code = resp->error_code;
-                            }
 
-                            control_request_state.pending = 0; // Çå³ıÇëÇó
-                            SEGGER_RTT_printf(0, "Control request completed: result=%d\r\n", resp->response);
+                            if (control_request_state.response_result != 1)
+                                ws_err_code = resp->error_code;
+
+                            control_request_state.pending = 0;
                         }
                     }
-
                     break;
                 }
 
                 case CMD_HEARTBEAT_REQUEST:
                 {
-                    // ĞÄÌøÇëÇó (0x02) - ·şÎñÆ÷ÇëÇó
                     if (recv_frame.length >= 2)
                     {
-                        ts_heartbeat_request_data *req = (ts_heartbeat_request_data *)recv_frame.data;
-                        SEGGER_RTT_printf(0, "Heartbeat request: status=0x%02X, error=0x%02X\r\n", req->status_code, req->error_code);
+                        ts_heartbeat_request_data *req = 
+                            (ts_heartbeat_request_data *)recv_frame.data;
+                        SEGGER_RTT_printf(0, "HB req: status=0x%02X\r\n", 
+                                          req->status_code);
                         ws_heart_status = req->status_code;
                         ws_err_code = req->error_code;
 
@@ -312,147 +315,70 @@ control_request_state.action=resp->action;
                             {
                                 self_check_done = 1;
                                 self_check_start_tick = xTaskGetTickCount();
-                                SEGGER_RTT_printf(0, "×Ô¼ìÆô¶¯...\r\n");
+                                SEGGER_RTT_printf(0, "Self-check started\r\n");
                             }
                         }
                         else
                         {
-                            // ²»ÊÇ³äµçÖĞ£¬Çå³ı×Ô¼ì±êÖ¾
                             self_check_done = 0;
                         }
                     }
 
-                    // ×¼±¸ĞÄÌøÓ¦´ğÊı¾İ - Ê¹ÓÃÊµ¼ÊÏµÍ³±äÁ¿
                     ts_heartbeat_response_data hb_resp;
-                    // ÊµÊ±µçÁ÷£¨´ÓÊä³öµçÁ÷»ñÈ¡£¬µ¥Î»1A£©
                     hb_resp.real_current = charge_data_info.output_cur;
-                    // ÊµÊ±µçÑ¹£¨´ÓÊä³öµçÑ¹»ñÈ¡£¬µ¥Î»1V£©
                     hb_resp.real_voltage = charge_data_info.output_vol;
-                    // ×î´ó¹¦ÂÊ£¨´ÓÄ¬ÈÏÅäÖÃ»ñÈ¡£¬µ¥Î»1W£©
                     hb_resp.max_power = charge_data_info.default_demand_pow;
-                    // ×î´óµçÁ÷£¨´ÓÄ¬ÈÏÅäÖÃ»ñÈ¡£¬µ¥Î»1A£©
                     hb_resp.max_current = charge_data_info.default_demand_cur;
-                    // ¼ÌµçÆ÷×´Ì¬£¨0=¶Ï¿ª£¬1=±ÕºÏ£©- ´ÓGPIOÊä³ö×´Ì¬»ñÈ¡
-                    // KA_L»òKA_NÈÎÒ»±ÕºÏ±íÊ¾³äµç¼ÌµçÆ÷±ÕºÏ
                     ptsGPIOOutputData gpio_out = GetGPIOOutputData();
-                    hb_resp.relay_status = (gpio_out->GPIOOutDataBit.KA_L || gpio_out->GPIOOutDataBit.KA_N) ? 1 : 0;
-                    // ´íÎóÂë£¨´ÓÏµÍ³¹ÊÕÏ´úÂë»ñÈ¡£¬0=ÎŞ¹ÊÕÏ£©
+                    hb_resp.relay_status = 
+                        (gpio_out->GPIOOutDataBit.KA_L || 
+                         gpio_out->GPIOOutDataBit.KA_N) ? 1 : 0;
                     hb_resp.error_code = charge_data_info.fault_code;
-                    SEGGER_RTT_printf(0, "Sending heartbeat response: I=%dA, U=%dV, P=%dW, Status=%d\r\n",
-                                      hb_resp.real_current, hb_resp.real_voltage,
-                                      hb_resp.max_power, hb_resp.relay_status);
-                    Protocol_SendFrame(CMD_HEARTBEAT_RESPONSE, (uint8_t *)&hb_resp, sizeof(hb_resp));
+
+                    Protocol_SendFrame(CMD_HEARTBEAT_RESPONSE, 
+                                     (uint8_t *)&hb_resp, sizeof(hb_resp));
                     break;
                 }
 
                 default:
-                    SEGGER_RTT_printf(0, "Unknown frame type: 0x%02X, data_len=%d\r\n", recv_frame.type, recv_frame.length - 1);
+                    SEGGER_RTT_printf(0, "Unknown type: 0x%02X\r\n", recv_frame.type);
                     break;
                 }
             }
             else
             {
-                SEGGER_RTT_printf(0, "Protocol frame parse error\r\n");
+                SEGGER_RTT_printf(0, "Parse frame error\r\n");
             }
         }
     }
 }
 
-/**
- * @brief »ñÈ¡Á¬½Ó×´Ì¬
- */
-uint8_t Protocol_GetConnectStatus(void)
-{
-    return charge_data_info.connect_flag;
-}
-
-/**
- * @brief ÖØÖÃĞ­Òé×´Ì¬
- */
-void Protocol_Reset(void)
-{
-    charge_data_info.connect_flag = 0;
-    // ÖØÖÃÆäËû×´Ì¬...
-}
-
-/**
- * @brief Ğ­Òé·¢ËÍÈÎÎñ
- * ·¢ËÍĞÄÌøÇëÇóºÍ¿ØÖÆÇëÇó£¨´øÖØ·¢»úÖÆ£©
- */
+/* å‘é€ä»»åŠ¡ */
 static void protocol_send_task(void *pvParameters)
 {
-    TickType_t last_heartbeat_time = xTaskGetTickCount();
-
     while (1)
     {
         TickType_t current_time = xTaskGetTickCount();
 
-        // ´¦Àí¿ØÖÆÇëÇó·¢ËÍºÍÖØ·¢
         if (control_request_state.pending && !control_request_state.response_received)
         {
-            // ¼ì²éÊÇ·ñĞèÒª·¢ËÍ»òÖØ·¢ (200ms¼ä¸ô)
             if ((current_time - control_request_state.last_send_time) >= pdMS_TO_TICKS(200))
             {
-                // ×¼±¸¿ØÖÆÇëÇóÊı¾İ
                 ts_control_request_data ctrl_req;
                 ctrl_req.action = control_request_state.action;
                 ctrl_req.param = control_request_state.param;
 
-                // ·¢ËÍ¿ØÖÆÇëÇó
-                if (Protocol_SendFrame(CMD_CONTROL_REQUEST, (uint8_t *)&ctrl_req, sizeof(ctrl_req)) == 0)
+                if (Protocol_SendFrame(CMD_CONTROL_REQUEST, 
+                                      (uint8_t *)&ctrl_req, sizeof(ctrl_req)) == 0)
                 {
                     control_request_state.last_send_time = current_time;
                     control_request_state.retry_count++;
-                    SEGGER_RTT_printf(0, "Send control request: action=0x%02X, param=%d, retry=%d\r\n",
-                                      ctrl_req.action, ctrl_req.param, control_request_state.retry_count);
+                    SEGGER_RTT_printf(0, "Send ctrl: action=0x%02X retry=%d\r\n",
+                                      ctrl_req.action, control_request_state.retry_count);
                 }
             }
         }
 
-        vTaskDelay(pdMS_TO_TICKS(100)); // 100ms¼ì²éÒ»´Î£¬Ìá¸ßÏìÓ¦ËÙ¶È
-    }
-}
-
-/**
- * @brief ¿ØÖÆÇëÇóÊ¹ÓÃÊ¾Àı
- * ÑİÊ¾ÈçºÎÔÚÓ¦ÓÃ´úÂëÖĞÊ¹ÓÃ¿ØÖÆÇëÇó¹¦ÄÜ
- */
-void Protocol_ControlRequestExample(void)
-{
-    // Ê¾Àı1: ·¢ËÍÏŞ¹¦ÂÊÆô¶¯³äµçÇëÇó (10kW)
-    if (Protocol_SendControlRequest(1, 10000) == 0)
-    {
-        SEGGER_RTT_printf(0, "Control request sent: Start charging with 10kW\r\n");
-
-        // µÈ´ıÏìÓ¦
-        while (1)
-        {
-            uint8_t status = Protocol_GetControlRequestStatus();
-
-            if (status == 2)
-            {
-                SEGGER_RTT_printf(0, "Control request successful\r\n");
-                break;
-            }
-            else if (status == 3)
-            {
-                SEGGER_RTT_printf(0, "Control request failed\r\n");
-                break;
-            }
-            else if (status == 4)
-            {
-                SEGGER_RTT_printf(0, "Control request timeout\r\n");
-                break;
-            }
-
-            vTaskDelay(pdMS_TO_TICKS(100)); // µÈ´ı100msÔÙ¼ì²é
-        }
-    }
-
-    // Ê¾Àı2: ·¢ËÍÍ£Ö¹³äµçÇëÇó
-    if (Protocol_SendControlRequest(0, 0) == 0)
-    {
-        SEGGER_RTT_printf(0, "Control request sent: Stop charging\r\n");
-        // ÀàËÆÉÏÃæµÄµÈ´ıÂß¼­...
+        vTaskDelay(pdMS_TO_TICKS(100));
     }
 }

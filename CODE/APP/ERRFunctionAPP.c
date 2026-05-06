@@ -792,42 +792,42 @@ static void err_state_monitor(void)//注释CP、网络、4G相关故障
 
 /**********************************************************************/
 	//枪温故障
-   if(charge_data_info.temp_err_flag_gun == 1)
-   {
-       temp_err_cnt++;
-		if(temp_err_cnt >= ERR_TIMEOUT_CNT)
-		{
-			temp_err_cnt = 0;
-			p_err_code->err_code_bit.guntemp_err = 1;
-			return;
-		}
-   }
-	else if(p->gun_temp_value > 85)  //110
-	{
-		temp_err_cnt++;
-		if(temp_err_cnt >= ERR_TIMEOUT_CNT)
-		{
-			temp_err_cnt = 0;
-			p_err_code->err_code_bit.guntemp_err = 1;
-			return;
-		}
-	}
-	else if(p->gun_temp_value < 75 && !(charge_data_info.dev_port_status == DEV_CHARGE))
-	{
-		temp_err_cnt = 0;
-        if(p_err_code->err_code_bit.guntemp_err == 1)
-        {
-            vTaskDelay(2000);
-            p_err_code->err_code_bit.guntemp_err = 0;
-        }
+//   if(charge_data_info.temp_err_flag_gun == 1)
+//   {
+//       temp_err_cnt++;
+//		if(temp_err_cnt >= ERR_TIMEOUT_CNT)
+//		{
+//			temp_err_cnt = 0;
+//			p_err_code->err_code_bit.guntemp_err = 1;
+//			return;
+//		}
+//   }
+//	else if(p->gun_temp_value > 85)  //110
+//	{
+//		temp_err_cnt++;
+//		if(temp_err_cnt >= ERR_TIMEOUT_CNT)
+//		{
+//			temp_err_cnt = 0;
+//			p_err_code->err_code_bit.guntemp_err = 1;
+//			return;
+//		}
+//	}
+//	else if(p->gun_temp_value < 75 && !(charge_data_info.dev_port_status == DEV_CHARGE))
+//	{
+//		temp_err_cnt = 0;
+//        if(p_err_code->err_code_bit.guntemp_err == 1)
+//        {
+//            vTaskDelay(2000);
+//            p_err_code->err_code_bit.guntemp_err = 0;
+//        }
 
-        // //拔枪恢复
-        // if(get_cp_volvalue() == 0)	
-        //     p_err_code->err_code_bit.guntemp_err = 0;
-	}
-   
-   if(p_err_code->err_code_bit.guntemp_err == 1)
-       return;	
+//        // //拔枪恢复
+//        // if(get_cp_volvalue() == 0)	
+//        //     p_err_code->err_code_bit.guntemp_err = 0;
+//	}
+//   
+//   if(p_err_code->err_code_bit.guntemp_err == 1)
+//       return;	
 /**********************************************************************/
 	//地线与火零反接(通过外部中断读取数据进行判断 地线值：50  火零反接值：100)
     //检测时间 地线值：9  火零反接值：18

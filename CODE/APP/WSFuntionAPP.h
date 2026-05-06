@@ -28,7 +28,9 @@ typedef enum
 typedef struct
 {
     uint8_t action;         // 动作：1=限功率启动充电、2=限电流启动充电、3=桩复位、0=停止充电
-    uint16_t param;         // 参数：功率启动单位1W、电流启动单位1A
+
+    uint8_t param_h;         // 参数：功率启动单位1W、电流启动单位1A
+    uint8_t param_l;
 } ts_control_request_data;
 
 // 控制应答 (0x01) - Server→Client 的数据格式
