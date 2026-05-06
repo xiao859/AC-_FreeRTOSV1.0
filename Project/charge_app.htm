@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\charge_app.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\charge_app.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Wed May 06 14:58:02 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Wed May 06 20:21:51 2026
 <BR><P>
 <H3>Maximum Stack Usage =       2664 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -3884,8 +3884,8 @@ Global Symbols
 <LI><a href="#[398]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_cmd_frame_type_0X05
 </UL>
 
-<P><STRONG><a name="[276]"></a>Protocol_SendFrame</STRONG> (Thumb, 76 bytes, Stack size 280 bytes, wsfunctionapp.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 672<LI>Call Chain = Protocol_SendFrame &rArr; driver_uart5_write &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
+<P><STRONG><a name="[276]"></a>Protocol_SendFrame</STRONG> (Thumb, 142 bytes, Stack size 288 bytes, wsfunctionapp.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 680<LI>Call Chain = Protocol_SendFrame &rArr; driver_uart5_write &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SEGGER_RTT_printf
 <LI><a href="#[277]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;driver_uart5_write
@@ -3895,7 +3895,7 @@ Global Symbols
 <LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;protocol_recv_task
 </UL>
 
-<P><STRONG><a name="[155]"></a>ProtocolHandler_Init</STRONG> (Thumb, 166 bytes, Stack size 32 bytes, wsfunctionapp.o(.text))
+<P><STRONG><a name="[155]"></a>ProtocolHandler_Init</STRONG> (Thumb, 910 bytes, Stack size 32 bytes, wsfunctionapp.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 400<LI>Call Chain = ProtocolHandler_Init &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xTaskGenericCreate
@@ -3905,7 +3905,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MainAppInit
 </UL>
 
-<P><STRONG><a name="[27a]"></a>Protocol_ReceiveFrame</STRONG> (Thumb, 1000 bytes, Stack size 16 bytes, wsfunctionapp.o(.text), UNUSED)
+<P><STRONG><a name="[27a]"></a>Protocol_ReceiveFrame</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, wsfunctionapp.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xQueueGenericReceive
 </UL>
 
@@ -4181,7 +4181,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[276]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Protocol_SendFrame
 </UL>
 
-<P><STRONG><a name="[41]"></a>UART5_IRQHandler</STRONG> (Thumb, 1534 bytes, Stack size 24 bytes, driver_uart5.o(.text))
+<P><STRONG><a name="[41]"></a>UART5_IRQHandler</STRONG> (Thumb, 1540 bytes, Stack size 24 bytes, driver_uart5.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 416<LI>Call Chain = UART5_IRQHandler &rArr; uart5_message_queue_put &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[293]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_GetIntStatus
@@ -9141,7 +9141,7 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[1e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evs_ctrl_process
 </UL>
 
-<P><STRONG><a name="[1e1]"></a>evs_ctrl_process</STRONG> (Thumb, 2046 bytes, Stack size 48 bytes, evsfunctionapp.o(.text))
+<P><STRONG><a name="[1e1]"></a>evs_ctrl_process</STRONG> (Thumb, 1972 bytes, Stack size 48 bytes, evsfunctionapp.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 1392<LI>Call Chain = evs_ctrl_process &rArr; start_methods &rArr; charger_to_server_0XA5 &rArr; pack_and_send_server_data &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vTaskDelay
@@ -9587,7 +9587,7 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[276]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Protocol_SendFrame
 </UL>
 
-<P><STRONG><a name="[278]"></a>parse_protocol_frame</STRONG> (Thumb, 172 bytes, Stack size 280 bytes, wsfunctionapp.o(.text))
+<P><STRONG><a name="[278]"></a>parse_protocol_frame</STRONG> (Thumb, 174 bytes, Stack size 280 bytes, wsfunctionapp.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 648<LI>Call Chain = parse_protocol_frame &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SEGGER_RTT_printf
@@ -9597,8 +9597,8 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;protocol_recv_task
 </UL>
 
-<P><STRONG><a name="[78]"></a>protocol_recv_task</STRONG> (Thumb, 452 bytes, Stack size 544 bytes, wsfunctionapp.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1216<LI>Call Chain = protocol_recv_task &rArr; Protocol_SendFrame &rArr; driver_uart5_write &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
+<P><STRONG><a name="[78]"></a>protocol_recv_task</STRONG> (Thumb, 450 bytes, Stack size 544 bytes, wsfunctionapp.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 1224<LI>Call Chain = protocol_recv_task &rArr; Protocol_SendFrame &rArr; driver_uart5_write &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xTaskGetTickCount
 <LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xQueueGenericSend
@@ -9611,7 +9611,7 @@ Local Symbols
 <BR>[Address Reference Count : 1]<UL><LI> wsfunctionapp.o(.text)
 </UL>
 <P><STRONG><a name="[77]"></a>protocol_send_task</STRONG> (Thumb, 114 bytes, Stack size 8 bytes, wsfunctionapp.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 680<LI>Call Chain = protocol_send_task &rArr; Protocol_SendFrame &rArr; driver_uart5_write &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
+<BR><BR>[Stack]<UL><LI>Max Depth = 688<LI>Call Chain = protocol_send_task &rArr; Protocol_SendFrame &rArr; driver_uart5_write &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xTaskGetTickCount
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;vTaskDelay

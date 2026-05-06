@@ -393,8 +393,8 @@ static void card_ctrl_process(void)
         {
             charge_data_info.mastercard_flag = 1;
             set_charge_mode(CHARGE_START_MODE_CARD);
-            uint16_t param = 15;//charge_data_info.default_demand_cur;  // 使用默认电流（单位1A）
-            Protocol_SendControlRequest(2, param);  // action=2 表示限电流启动充电
+            uint16_t param = 5000;//charge_data_info.default_demand_cur;  // 使用默认电流（单位1A）
+            Protocol_SendControlRequest(1, param);  // action=2 表示限电流启动充电
             return;
         }
         else if (charge_data_info.dev_port_status == DEV_CHARGE)

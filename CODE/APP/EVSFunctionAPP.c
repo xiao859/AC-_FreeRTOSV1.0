@@ -1148,28 +1148,28 @@ static void evs_ctrl_process(void)
             gt_charge_manger.crtl = 0;
             charge_data_info.dev_port_status = DEV_PAUSE; //π ’œ
         }
-        else if ((get_cp_state() == 2) || (get_cp_state() == 1))
+        else //if ((get_cp_state() == 2) || (get_cp_state() == 1))
         {
-            driver_pwm_value(get_pwm_value(charge_data_info.demand_cur));	//∑¢ÀÕpwm
+//            driver_pwm_value(get_pwm_value(charge_data_info.demand_cur));	//∑¢ÀÕpwm
 
-            if (get_cp_state() == 2)
-            {
-                gt_charge_manger.crtl = 1;
-            }
-            else
-            {
-                gt_charge_manger.crtl = 0;
-            }
-
+//            if (get_cp_state() == 2)
+//            {
+//                gt_charge_manger.crtl = 1;
+//            }
+//            else
+//            {
+//                gt_charge_manger.crtl = 0;
+//            }
+						gt_charge_manger.crtl = 1;
             charge_data_info.dev_port_status = DEV_CHARGE; //≥‰µÁ÷–
         }
-        else
-        {
-            driver_pwm_value(get_pwm_value(100));	//Õ£÷π∑¢ÀÕpwm
-            gt_charge_manger.crtl = 0;
-            gt_evs_ctrl.evs_event.event_stop_reason = CHG_ABORT_PILOT_OFF;
-            step_sta = EVS_STEP_CHARGSTOP;
-        }
+//        else
+//        {
+//            driver_pwm_value(get_pwm_value(100));	//Õ£÷π∑¢ÀÕpwm
+//            gt_charge_manger.crtl = 0;
+//            gt_evs_ctrl.evs_event.event_stop_reason = CHG_ABORT_PILOT_OFF;
+//            step_sta = EVS_STEP_CHARGSTOP;
+//        }
 
         charge_event_current_data();
         break;

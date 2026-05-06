@@ -248,16 +248,18 @@ void UART5_IRQHandler(void)
 			uart5_rx_state.frame_buf[3] = rx_byte;
 			uart5_rx_state.frame_len = 4;
 			// 计算数据长度（小端序：frame_buf[2]是低字节，frame_buf[3]是高字节）
-			// 长度域 = 类型(1B) + 数据(NB) + 校验(1B)
-			uart5_rx_state.data_len = uart5_rx_state.frame_buf[2] | ((uint16_t)uart5_rx_state.frame_buf[3] << 8);
-			if (uart5_rx_state.data_len < 2 || uart5_rx_state.data_len > PROTOCOL_MAX_DATA_LEN + 1) {
+			// 新协议：长度字段 = Head(2) + Length(2) + Type(1) + Data(N) 的总长度
+			uint16_t total_len = uart5_rx_state.frame_buf[2] | ((uint16_t)uart5_rx_state.frame_buf[3] << 8);
+			// 转换为内部使用的 data_len = Type(1) + Data(N) + Checksum(1)
+			uart5_rx_state.data_len = total_len - 3;
+			if (uart5_rx_state.data_len < 2 || uart5_rx_state.data_len > PROTOCOL_MAX_DATA_LEN + 2) {
 				// 长度无效
 				uart5_rx_state.state = UART5_RX_STATE_IDLE;
-				SEGGER_RTT_printf(0, "[UART5] Invalid length: %d\r\n", uart5_rx_state.data_len);
+				SEGGER_RTT_printf(0, "[UART5] Invalid length: total=%d (after convert: %d)\r\n", total_len, uart5_rx_state.data_len);
 				break;
 			}
 			uart5_rx_state.state = UART5_RX_STATE_LEN_LOW;
-			SEGGER_RTT_printf(0, "[UART5] Total length: %d bytes (type+data+checksum)\r\n", uart5_rx_state.data_len);
+			SEGGER_RTT_printf(0, "[UART5] Total length: %d bytes, data_len: %d (type+data+checksum)\r\n", total_len, uart5_rx_state.data_len);
 			break;
 
 		case UART5_RX_STATE_LEN_LOW:

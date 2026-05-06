@@ -98,9 +98,15 @@ static int8_t pack_protocol_frame(uint8_t type, uint8_t *data, uint16_t data_len
     uint16_t offset = 0;
     uint8_t checksum_data[256];
     uint16_t checksum_len = 0;
+    
+    // 打包协议帧（新协议）
+    // 帧格式: Head(2B) | Length(2B) | Type(1B) | Data(NB) | Checksum(1B)
+    // Length字段 = Head(2) + Length(2) + Type(1) + Data(N)
+    
     frame_buf[offset++] = PROTOCOL_FRAME_HEAD1;
     frame_buf[offset++] = PROTOCOL_FRAME_HEAD2;
-    uint16_t total_len = 1 + data_len;
+    // 新协议：长度字段 = Head(2) + Length(2) + Type(1) + Data(N)
+    uint16_t total_len = 5 + data_len;
     // 小端序：低字节在前，高字节在后
     frame_buf[offset++] = total_len & 0xFF;           // 低字节
     frame_buf[offset++] = (total_len >> 8) & 0xFF;    // 高字节
@@ -115,6 +121,7 @@ static int8_t pack_protocol_frame(uint8_t type, uint8_t *data, uint16_t data_len
         checksum_len += data_len;
     }
 
+    // 校验和 = 累加 Type + Data（不包括Head、Length、Checksum）
     uint8_t checksum = calculate_checksum(checksum_data, checksum_len);
     frame_buf[offset++] = checksum;
     *frame_len = offset;
@@ -141,13 +148,17 @@ static int8_t parse_protocol_frame(uint8_t *recv_buf, uint16_t recv_len,
     // 小端序：recv_buf[2]是低字节，recv_buf[3]是高字节
     frame->length = recv_buf[2] | ((uint16_t)recv_buf[3] << 8);
 
-    if (frame->length + 4 != recv_len)
+    // 新协议验证：frame->length 已包括 Head(2) + Length(2) + Type(1) + Data(N)
+    // 所以：frame->length + Checksum(1) = recv_len
+    if (frame->length + 1 != recv_len)
     {
         return -1;
     }
 
     frame->type = recv_buf[4];
-    uint16_t data_len = frame->length - 1;
+    // 新协议：length = Head(2) + Length(2) + Type(1) + Data(N)
+    // 所以 data_len = length - 5
+    uint16_t data_len = frame->length - 5;
 
     if (data_len > 0)
     {
@@ -163,7 +174,8 @@ static int8_t parse_protocol_frame(uint8_t *recv_buf, uint16_t recv_len,
         memcpy(&checksum_data[1], frame->data, data_len);
     }
 
-    uint8_t calc_checksum = calculate_checksum(checksum_data,data_len);
+    // 校验和 = 累加 Type(1B) + Data(NB)，总长度 = 1 + data_len
+    uint8_t calc_checksum = calculate_checksum(checksum_data, 1 + data_len);
 
     if (calc_checksum != frame->checksum)
     {
@@ -187,8 +199,18 @@ int8_t Protocol_SendFrame(uint8_t type, uint8_t *data, uint16_t data_len)
         return -1;
     }
 
+    // 根据新协议，解析并打印发送帧的详细信息
+    // 帧格式：Head(2) + Length(2) + Type(1) + Data(N) + Checksum(1)
+    uint16_t frame_length = frame_buf[2] | ((uint16_t)frame_buf[3] << 8);
+    SEGGER_RTT_printf(0, "[TX Protocol] Send frame: type=0x%02X, protocol_length=%d, total_len=%d bytes\r\n", 
+                     type, frame_length, frame_len);
+    SEGGER_RTT_printf(0, "[TX Protocol] Frame data: ");
+    for (int i = 0; i < frame_len && i < 50; i++) {
+        SEGGER_RTT_printf(0, "%02X ", frame_buf[i]);
+    }
+    SEGGER_RTT_printf(0, "\r\n");
+
     driver_uart5_write(frame_buf, frame_len);
-    SEGGER_RTT_printf(0, "Send frame: type=0x%02X, len=%d\r\n", type, frame_len);
     return 0;
 }
 
@@ -278,7 +300,7 @@ static void protocol_recv_task(void *pvParameters)
         SEGGER_RTT_printf(0, "[recv_task] Waiting for UART5 queue...\r\n");
         // 从队列接收完整的帧数据（不是指针）
         // 使用 5000ms 超时而不是 portMAX_DELAY，便于诊断问题
-        BaseType_t queue_result = uart5_message_queue_get(&uart5_frame, pdMS_TO_TICKS(500));
+        BaseType_t queue_result = uart5_message_queue_get(&uart5_frame, pdMS_TO_TICKS(200));
 
         if (queue_result != pdPASS)
         {
