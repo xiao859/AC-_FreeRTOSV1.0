@@ -195,7 +195,7 @@ static void temp_value_task(void)
 
 	p->temp_value = vres_drv_test_board(temp);
 
-    p->gun_temp_value = vres_drv_test_gun(guntemp);
+  //  p->gun_temp_value = vres_drv_test_gun(guntemp);
 
 	// p->pe_value = get_adc_value_pe();
 }

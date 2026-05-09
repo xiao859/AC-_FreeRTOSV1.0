@@ -74,17 +74,17 @@ BaseType_t uart5_message_queue_get(ts_uart5_data *pData, TickType_t xTicksToWait
 /* ISR状态调试函数 */
 void uart5_debug_isr_stats(void)
 {
-	SEGGER_RTT_printf(0, "\r\n[UART5] ISR Statistics:\r\n");
-	SEGGER_RTT_printf(0, "  - ISR entry count: %lu\r\n", uart5_isr_entry_count);
-	SEGGER_RTT_printf(0, "  - Frame complete count: %lu\r\n", uart5_frame_complete);
-	SEGGER_RTT_printf(0, "  - Queue send attempts: %lu\r\n", uart5_queue_send_count);
-	SEGGER_RTT_printf(0, "  - Queue send success: %lu\r\n", uart5_queue_send_success);
-	if (uart5_queue_send_count > 0) {
-		SEGGER_RTT_printf(0, "  - Success rate: %d%%\r\n", 
-						  (uart5_queue_send_success * 100) / uart5_queue_send_count);
-	}
-	SEGGER_RTT_printf(0, "  - Queue handle: 0x%p\r\n", uart5_message_queue);
-	SEGGER_RTT_printf(0, "  - Mutex handle: 0x%p\r\n\r\n", xUart5Mutex);
+//	SEGGER_RTT_printf(0, "\r\n[UART5] ISR Statistics:\r\n");
+//	SEGGER_RTT_printf(0, "  - ISR entry count: %lu\r\n", uart5_isr_entry_count);
+//	SEGGER_RTT_printf(0, "  - Frame complete count: %lu\r\n", uart5_frame_complete);
+//	SEGGER_RTT_printf(0, "  - Queue send attempts: %lu\r\n", uart5_queue_send_count);
+//	SEGGER_RTT_printf(0, "  - Queue send success: %lu\r\n", uart5_queue_send_success);
+//	if (uart5_queue_send_count > 0) {
+//		SEGGER_RTT_printf(0, "  - Success rate: %d%%\r\n", 
+//						  (uart5_queue_send_success * 100) / uart5_queue_send_count);
+//	}
+//	SEGGER_RTT_printf(0, "  - Queue handle: 0x%p\r\n", uart5_message_queue);
+//	SEGGER_RTT_printf(0, "  - Mutex handle: 0x%p\r\n\r\n", xUart5Mutex);
 }
 
 /* UART5初始化 - 单字节中断接收 */
@@ -194,13 +194,13 @@ void UART5_IRQHandler(void)
 	
 	// 检测RXD非空中断
 	if (USART_GetIntStatus(UART5, USART_INT_RXDNE) != RESET) {
-		uint8_t rx_byte = USART_ReceiveData(UART5);
+		uint8_t rx_byte = (uint8_t)(USART_ReceiveData(UART5) & 0xFF);;
 		// 首次进入中断时打印诊断信息
-		static uint8_t first_irq = 1;
-		if (first_irq) {
-			SEGGER_RTT_printf(0, "[UART5] IRQHandler triggered! First byte: 0x%02X\r\n", rx_byte);
-			first_irq = 0;
-		}
+//		static uint8_t first_irq = 1;
+//		if (first_irq) {
+//			SEGGER_RTT_printf(0, "[UART5] IRQHandler triggered! First byte: 0x%02X\r\n", rx_byte);
+//			first_irq = 0;
+//		}
 
 		// 状态机处理
 		switch (uart5_rx_state.state) {
@@ -222,7 +222,7 @@ void UART5_IRQHandler(void)
 				uart5_rx_state.frame_buf[1] = rx_byte;
 				uart5_rx_state.frame_len = 2;
 				uart5_rx_state.state = UART5_RX_STATE_HEAD2;
-				SEGGER_RTT_printf(0, "[UART5] Head2 (0xF5) received\r\n");
+//				SEGGER_RTT_printf(0, "[UART5] Head2 (0xF5) received\r\n");
 			} else {
 				// 帧头错误，回到IDLE等待0xFA
 				uart5_rx_state.state = UART5_RX_STATE_IDLE;
@@ -240,7 +240,7 @@ void UART5_IRQHandler(void)
 			uart5_rx_state.frame_buf[2] = rx_byte;
 			uart5_rx_state.frame_len = 3;
 			uart5_rx_state.state = UART5_RX_STATE_LEN_HIGH;
-			SEGGER_RTT_printf(0, "[UART5] Length high byte: 0x%02X\r\n", rx_byte);
+//			SEGGER_RTT_printf(0, "[UART5] Length high byte: 0x%02X\r\n", rx_byte);
 			break;
 
 		case UART5_RX_STATE_LEN_HIGH:
@@ -270,7 +270,7 @@ void UART5_IRQHandler(void)
 			// 初始化校验和计算：从类型字节开始
 			uart5_rx_state.checksum_calc = rx_byte;
 			uart5_rx_state.state = UART5_RX_STATE_TYPE;
-			SEGGER_RTT_printf(0, "[UART5] Type: 0x%02X\r\n", rx_byte);
+//			SEGGER_RTT_printf(0, "[UART5] Type: 0x%02X\r\n", rx_byte);
 			break;
 
 		case UART5_RX_STATE_TYPE:
@@ -283,16 +283,16 @@ void UART5_IRQHandler(void)
 				uart5_rx_state.checksum_calc += rx_byte;
 				uart5_rx_state.data_idx++;
 				uart5_rx_state.frame_len++;
-				SEGGER_RTT_printf(0, "[UART5] Data[%d]=0x%02X, checksum_calc=0x%02X\r\n", 
-								  uart5_rx_state.data_idx - 1, rx_byte, uart5_rx_state.checksum_calc);
+//				SEGGER_RTT_printf(0, "[UART5] Data[%d]=0x%02X, checksum_calc=0x%02X\r\n", 
+//								  uart5_rx_state.data_idx - 1, rx_byte, uart5_rx_state.checksum_calc);
 			} else if (uart5_rx_state.data_idx == uart5_rx_state.data_len - 2) {
 				// 接收最后一个字节（校验和字节）
 				uint8_t received_checksum = rx_byte;
 				uart5_rx_state.frame_buf[5 + uart5_rx_state.data_idx] = rx_byte;
 				uart5_rx_state.frame_len++;
 				
-				SEGGER_RTT_printf(0, "[UART5] Checksum received: 0x%02X, calculated: 0x%02X\r\n", 
-								  received_checksum, uart5_rx_state.checksum_calc);
+//				SEGGER_RTT_printf(0, "[UART5] Checksum received: 0x%02X, calculated: 0x%02X\r\n", 
+//								  received_checksum, uart5_rx_state.checksum_calc);
 
 				// 进行校验比较
 				if (received_checksum == uart5_rx_state.checksum_calc) {

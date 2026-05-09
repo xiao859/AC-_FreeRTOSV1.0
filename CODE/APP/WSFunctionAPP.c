@@ -199,16 +199,16 @@ int8_t Protocol_SendFrame(uint8_t type, uint8_t *data, uint16_t data_len)
         return -1;
     }
 
-    // 根据新协议，解析并打印发送帧的详细信息
-    // 帧格式：Head(2) + Length(2) + Type(1) + Data(N) + Checksum(1)
-    uint16_t frame_length = frame_buf[2] | ((uint16_t)frame_buf[3] << 8);
-    SEGGER_RTT_printf(0, "[TX Protocol] Send frame: type=0x%02X, protocol_length=%d, total_len=%d bytes\r\n", 
-                     type, frame_length, frame_len);
-    SEGGER_RTT_printf(0, "[TX Protocol] Frame data: ");
-    for (int i = 0; i < frame_len && i < 50; i++) {
-        SEGGER_RTT_printf(0, "%02X ", frame_buf[i]);
-    }
-    SEGGER_RTT_printf(0, "\r\n");
+//    // 根据新协议，解析并打印发送帧的详细信息
+//    // 帧格式：Head(2) + Length(2) + Type(1) + Data(N) + Checksum(1)
+//    uint16_t frame_length = frame_buf[2] | ((uint16_t)frame_buf[3] << 8);
+//    SEGGER_RTT_printf(0, "[TX Protocol] Send frame: type=0x%02X, protocol_length=%d, total_len=%d bytes\r\n", 
+//                     type, frame_length, frame_len);
+//    SEGGER_RTT_printf(0, "[TX Protocol] Frame data: ");
+//    for (int i = 0; i < frame_len && i < 50; i++) {
+//        SEGGER_RTT_printf(0, "%02X ", frame_buf[i]);
+//    }
+//    SEGGER_RTT_printf(0, "\r\n");
 
     driver_uart5_write(frame_buf, frame_len);
     return 0;
@@ -300,7 +300,7 @@ static void protocol_recv_task(void *pvParameters)
         SEGGER_RTT_printf(0, "[recv_task] Waiting for UART5 queue...\r\n");
         // 从队列接收完整的帧数据（不是指针）
         // 使用 5000ms 超时而不是 portMAX_DELAY，便于诊断问题
-        BaseType_t queue_result = uart5_message_queue_get(&uart5_frame, pdMS_TO_TICKS(200));
+        BaseType_t queue_result = uart5_message_queue_get(&uart5_frame, pdMS_TO_TICKS(50));
 
         if (queue_result != pdPASS)
         {
@@ -382,8 +382,8 @@ static void protocol_recv_task(void *pvParameters)
                 ts_heartbeat_response_data hb_resp;
                 hb_resp.real_current = charge_data_info.output_cur;
                 hb_resp.real_voltage = charge_data_info.output_vol;
-                hb_resp.max_power = charge_data_info.default_demand_pow;
-                hb_resp.max_current = charge_data_info.default_demand_cur;
+                hb_resp.max_power = 0;
+                hb_resp.max_current = 32;
                 ptsGPIOOutputData gpio_out = GetGPIOOutputData();
                 hb_resp.relay_status =
                     (gpio_out->GPIOOutDataBit.KA_L ||
@@ -416,7 +416,7 @@ static void protocol_send_task(void *pvParameters)
 
         if (control_request_state.pending && !control_request_state.response_received)
         {
-            if ((current_time - control_request_state.last_send_time) >= pdMS_TO_TICKS(200))
+            if ((current_time - control_request_state.last_send_time) >= pdMS_TO_TICKS(400))
             {
                 ts_control_request_data ctrl_req;
                 ctrl_req.action = control_request_state.action;
@@ -427,8 +427,8 @@ static void protocol_send_task(void *pvParameters)
                 {
                     control_request_state.last_send_time = current_time;
                     control_request_state.retry_count++;
-                    SEGGER_RTT_printf(0, "Send ctrl: action=0x%02X retry=%d\r\n",
-                                      ctrl_req.action, control_request_state.retry_count);
+                    SEGGER_RTT_printf(0, "Send ctrl: action=0x%02X retry=%d ctrl_req.param_l=0x%02X ctrl_req.param_h=0x%02X\r\n",
+                                      ctrl_req.action, control_request_state.retry_count,ctrl_req.param_l,ctrl_req.param_h);
                 }
             }
         }

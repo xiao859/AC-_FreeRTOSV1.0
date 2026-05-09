@@ -919,33 +919,33 @@ static void evs_ctrl_process(void)
             return;
         }
 
-        if ((get_cp_state() == 2) || (get_cp_state() == 1))
-        {
-            driver_pwm_value(get_pwm_value(charge_data_info.demand_cur));	//发送pwm
+//        if ((get_cp_state() == 2) || (get_cp_state() == 1))
+//        {
+//            driver_pwm_value(get_pwm_value(charge_data_info.demand_cur));	//发送pwm
 
-            //发PWM,判断是否有二极管存在
-            if (pInput->GPIOInputDataBit.DiodeDetc == 0)
-            {
-                dioecnt++;
+//            //发PWM,判断是否有二极管存在
+//            if (pInput->GPIOInputDataBit.DiodeDetc == 0)
+//            {
+//                dioecnt++;
 
-                if (dioecnt >= 500)
-                {
-                    dioecnt = 0;
-                    p_err->err_code_bit.cp_no_diode_err = 1;
-                    gt_evs_ctrl.evs_event.event_stop_reason = DEV_FAULT_STOP;
-                    charge_data_info.dev_port_status = DEV_PAUSE; //故障
-                    step_sta = EVS_STEP_CHARGSTOP;
-                    return;
-                }
-            }
+//                if (dioecnt >= 500)
+//                {
+//                    dioecnt = 0;
+//                    p_err->err_code_bit.cp_no_diode_err = 1;
+//                    gt_evs_ctrl.evs_event.event_stop_reason = DEV_FAULT_STOP;
+//                    charge_data_info.dev_port_status = DEV_PAUSE; //故障
+//                    step_sta = EVS_STEP_CHARGSTOP;
+//                    return;
+//                }
+//            }
 
-            if (GPIOInputData.GPIOInputDataBit.DiodeDetc == 1)
-            {
-                dioecnt = 0;
-                self_check_done = 2;
+//            if (GPIOInputData.GPIOInputDataBit.DiodeDetc == 1)
+//            {
+//                dioecnt = 0;
+//                self_check_done = 2;
                 step_sta = EVS_STEP_CHARGING;
-            }
-        }
+//            }
+//        }
 
         break;
     }
