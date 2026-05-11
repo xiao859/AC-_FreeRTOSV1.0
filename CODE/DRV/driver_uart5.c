@@ -51,11 +51,11 @@ BaseType_t uart5_message_queue_put(const ts_uart5_data *pData, TickType_t xTicks
 		return pdFAIL;
 	}
 	
-	SEGGER_RTT_printf(0, "[UART5] Before xQueueSendFromISR, queue at 0x%p\r\n", uart5_message_queue);
+//	SEGGER_RTT_printf(0, "[UART5] Before xQueueSendFromISR, queue at 0x%p\r\n", uart5_message_queue);
 	
 	BaseType_t result = xQueueSendFromISR(uart5_message_queue, (void *)pData, &xHigherPriorityTaskWoken);
 	
-	SEGGER_RTT_printf(0, "[UART5] After xQueueSendFromISR, result=%d\r\n", result);
+//	SEGGER_RTT_printf(0, "[UART5] After xQueueSendFromISR, result=%d\r\n", result);
 	if (result != pdPASS) {
 		SEGGER_RTT_printf(0, "[UART5] ERROR: xQueueSendFromISR failed, result=%d (queue full?)\r\n", result);
 	}
@@ -149,9 +149,9 @@ void driver_uart5_init(unsigned int baudrate)
 		while(1);
 	}
 	
-	// 诊断信息
-	SEGGER_RTT_printf(0, "[UART5] sizeof(ts_uart5_data)=%d bytes, UART5_FRAME_QUEUE_SIZE=%d\r\n",
-					  sizeof(ts_uart5_data), UART5_FRAME_QUEUE_SIZE);
+//	// 诊断信息
+//	SEGGER_RTT_printf(0, "[UART5] sizeof(ts_uart5_data)=%d bytes, UART5_FRAME_QUEUE_SIZE=%d\r\n",
+//					  sizeof(ts_uart5_data), UART5_FRAME_QUEUE_SIZE);
 
 	// 创建互斥信号量
 	xUart5Mutex = xSemaphoreCreateMutex();

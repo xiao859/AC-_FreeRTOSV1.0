@@ -27,9 +27,24 @@ Project File Date:  04/29/2026
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\KEIL5\ARM\ARMCC\Bin'
 Build target 'AC_Charging'
-compiling driver_uart2.c...
+compiling driver_uart5.c...
+..\CODE\DRV\driver_uart5.c(9): warning:  #188-D: enumerated type mixed with another type
+  ts_uart5_rx_state uart5_rx_state = {0};        // UART5Êé•Êî∂Áä∂ÊÄÅÊú∫Áä∂ÊÄ?
+..\CODE\DRV\driver_uart5.c(316): warning:  #870-D: invalid multibyte character sequence
+  						SEGGER_RTT_printf(0, "[UART5] ‚ú? Frame OK and queued! Length: %d bytes, Type: 0x%02X (success #%d)\r\n", 
+..\CODE\DRV\driver_uart5.c(319): warning:  #870-D: invalid multibyte character sequence
+  						SEGGER_RTT_printf(0, "[UART5] ‚ú? Frame OK but queue put failed! result=%d\r\n", put_result);
+..\CODE\DRV\driver_uart5.c(323): warning:  #870-D: invalid multibyte character sequence
+  					SEGGER_RTT_printf(0, "[UART5] ‚ú? Checksum Error! Rx: 0x%02X, Calc: 0x%02X\r\n", 
+..\CODE\DRV\driver_uart5.c(206): warning:  #546-D: transfer of control bypasses initialization of:
+            variable "total_len"  (declared at line 252)
+  		switch (uart5_rx_state.state) {
+  		^
+..\CODE\DRV\driver_uart5.c(21): warning:  #177-D: function "calculate_checksum"  was declared but never referenced
+  static uint8_t calculate_checksum(uint8_t *data, uint16_t length)
+..\CODE\DRV\driver_uart5.c: 6 warnings, 0 errors
 linking...
-Program Size: Code=156882 RO-data=5126 RW-data=1420 ZI-data=65596  
+Program Size: Code=156746 RO-data=5058 RW-data=1420 ZI-data=65596  
 FromELF: creating hex file...
 After Build - User command #1: fromelf --bin --output .\charge_app.bin .\charge_app.axf
 After Build - User command #2: .\output\output_tool.bat
@@ -41,7 +56,7 @@ project type   1
 version        1.0.21
 output bin \output\V1.0.21\ac_chuangwei_1P_v1.0.21.bin
 output hex \output\V1.0.21\ac_chuangwei_1P_v1.0.21.hex
-".\charge_app.axf" - 0 Error(s), 0 Warning(s).
+".\charge_app.axf" - 0 Error(s), 6 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -54,7 +69,7 @@ Package Vendor: Nationstech
   D:/KEIL5/ARM/Packs/Nationstech/N32G45x_DFP/1.3.0/firmware/CMSIS/device
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:04
+Build Time Elapsed:  00:00:05
 </pre>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\charge_app.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\charge_app.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Sat May 09 16:29:25 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Mon May 11 09:57:04 2026
 <BR><P>
 <H3>Maximum Stack Usage =       2664 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -4130,7 +4130,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;driver_uart5_init
 </UL>
 
-<P><STRONG><a name="[2a3]"></a>uart5_message_queue_put</STRONG> (Thumb, 96 bytes, Stack size 24 bytes, driver_uart5.o(.text))
+<P><STRONG><a name="[2a3]"></a>uart5_message_queue_put</STRONG> (Thumb, 74 bytes, Stack size 24 bytes, driver_uart5.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 392<LI>Call Chain = uart5_message_queue_put &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xQueueGenericSendFromISR
@@ -4149,7 +4149,7 @@ Global Symbols
 
 <P><STRONG><a name="[4f6]"></a>uart5_debug_isr_stats</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, driver_uart5.o(.text), UNUSED)
 
-<P><STRONG><a name="[144]"></a>driver_uart5_init</STRONG> (Thumb, 264 bytes, Stack size 32 bytes, driver_uart5.o(.text))
+<P><STRONG><a name="[144]"></a>driver_uart5_init</STRONG> (Thumb, 250 bytes, Stack size 32 bytes, driver_uart5.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 400<LI>Call Chain = driver_uart5_init &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[288]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_Init
@@ -4179,7 +4179,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[276]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Protocol_SendFrame
 </UL>
 
-<P><STRONG><a name="[41]"></a>UART5_IRQHandler</STRONG> (Thumb, 1214 bytes, Stack size 24 bytes, driver_uart5.o(.text))
+<P><STRONG><a name="[41]"></a>UART5_IRQHandler</STRONG> (Thumb, 1128 bytes, Stack size 24 bytes, driver_uart5.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 416<LI>Call Chain = UART5_IRQHandler &rArr; uart5_message_queue_put &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteNoCheck
 </UL>
 <BR>[Calls]<UL><LI><a href="#[293]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_GetIntStatus
