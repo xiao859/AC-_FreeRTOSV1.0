@@ -6,7 +6,7 @@
  */
 
 #include "WSFuntionAPP.h"
-#include "driver_uart5.h"
+#include "driver_uart2.h"
 #include "GlobalDataStruct.h"
 #include "SEGGER_RTT.h"
 #include "FreeRTOS.h"
@@ -70,6 +70,12 @@ void ProtocolHandler_Init(void)
     }
 
     SEGGER_RTT_printf(0, "[ProtocolHandler_Init] Protocol Handler initialization complete!\r\n");
+		static uint16_t arr =0;
+//		if(arr == 0)
+//		{
+//			Protocol_SendControlRequest(2, 15);
+//			arr=1;
+//		}
 }
 
 /* 计算校验和 */
@@ -210,7 +216,7 @@ int8_t Protocol_SendFrame(uint8_t type, uint8_t *data, uint16_t data_len)
 //    }
 //    SEGGER_RTT_printf(0, "\r\n");
 
-    driver_uart5_write(frame_buf, frame_len);
+    driver_uart2_write(frame_buf, frame_len);
     return 0;
 }
 
@@ -292,32 +298,32 @@ void Protocol_SelfTest(void)
 static void protocol_recv_task(void *pvParameters)
 {
     ts_protocol_frame recv_frame;
-    ts_uart5_data uart5_frame;  // 直接接收完整的帧数据结构体
+    ts_uart2_data uart2_frame;  // 直接接收完整的帧数据结构体
     SEGGER_RTT_printf(0, "[recv_task] Task created and running\r\n");
 
     while (1)
     {
-        SEGGER_RTT_printf(0, "[recv_task] Waiting for UART5 queue...\r\n");
+//        SEGGER_RTT_printf(0, "[recv_task] Waiting for UART2 queue...\r\n");
         // 从队列接收完整的帧数据（不是指针）
         // 使用 5000ms 超时而不是 portMAX_DELAY，便于诊断问题
-        BaseType_t queue_result = uart5_message_queue_get(&uart5_frame, pdMS_TO_TICKS(50));
+        BaseType_t queue_result = uart2_message_queue_get(&uart2_frame, pdMS_TO_TICKS(50));
 
         if (queue_result != pdPASS)
         {
-            SEGGER_RTT_printf(0, "[recv_task] Queue timeout (no data received in 5000ms)\r\n");
+//            SEGGER_RTT_printf(0, "[recv_task] Queue timeout (no data received in 5000ms)\r\n");
             continue;
         }
 
-        SEGGER_RTT_printf(0, "[recv_task] Queue received! data len=%d\r\n", uart5_frame.length);
+        SEGGER_RTT_printf(0, "[recv_task] Queue received! data len=%d\r\n", uart2_frame.length);
         
         // 诊断：打印接收到的数据
         SEGGER_RTT_printf(0, "[recv_task] Received frame: length=%d, flag=%d, data[0]=0x%02X, data[1]=0x%02X\r\n",
-                          uart5_frame.length, uart5_frame.flag, 
-                          uart5_frame.length > 0 ? uart5_frame.data[0] : 0,
-                          uart5_frame.length > 1 ? uart5_frame.data[1] : 0);
+                          uart2_frame.length, uart2_frame.flag, 
+                          uart2_frame.length > 0 ? uart2_frame.data[0] : 0,
+                          uart2_frame.length > 1 ? uart2_frame.data[1] : 0);
 
-        // 解析协议帧：uart5_frame包含完整的帧数据
-        if (parse_protocol_frame(uart5_frame.data, uart5_frame.length, &recv_frame) == 0)
+        // 解析协议帧：uart2_frame包含完整的帧数据
+        if (parse_protocol_frame(uart2_frame.data, uart2_frame.length, &recv_frame) == 0)
         {
             if (xQueueSend(protocol_rx_queue, &recv_frame, 0) != pdPASS)
             {

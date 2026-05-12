@@ -91,13 +91,13 @@ static void net_module_init_process(void);
 void NetFunctionAppTaskInit(void)
 {
     // 调整后大小
-    xTaskCreate(NetFunctionAppSendTask, "NetFunctionAppSendTask", 768, NULL, 2, &SendTask_handler);     // 1024 -> 768 (减少256字)
-    xTaskCreate(NetFunctionAppRecvTask, "NetFunctionAppRevcTask", 1024, NULL, 3, &RevcTask_handler);     // 1024 -> 768 (减少256字)
-    xTaskCreate(NetFunctionAppBindTask, "NetFunctionAppBindTask", 256, NULL, 1, &BindTask_handler);     // 256  -> 192 (减少64字)
-    xTaskCreate(NetFunctionAppOTATask, "NetFunctionAppOTATask", 1024, NULL, 1, NULL);                    // 1024 -> 2048 (OTA需要更多栈)
-    
-    init_pack_send_mutex();
-    timer2_handle = xTimerCreate("time2", 40000, pdTRUE,(void *)1, timer2Callback);
+//    xTaskCreate(NetFunctionAppSendTask, "NetFunctionAppSendTask", 768, NULL, 2, &SendTask_handler);     // 1024 -> 768 (减少256字)
+//    xTaskCreate(NetFunctionAppRecvTask, "NetFunctionAppRevcTask", 1024, NULL, 3, &RevcTask_handler);     // 1024 -> 768 (减少256字)
+//    xTaskCreate(NetFunctionAppBindTask, "NetFunctionAppBindTask", 256, NULL, 1, &BindTask_handler);     // 256  -> 192 (减少64字)
+//    xTaskCreate(NetFunctionAppOTATask, "NetFunctionAppOTATask", 1024, NULL, 1, NULL);                    // 1024 -> 2048 (OTA需要更多栈)
+//    
+//    init_pack_send_mutex();
+//    timer2_handle = xTimerCreate("time2", 40000, pdTRUE,(void *)1, timer2Callback);
 }
 
 void timer2_net_connect_start(uint32_t timer)
@@ -144,107 +144,108 @@ void busy_delay_ms(uint32_t ms)
 
 static void NetFunctionAppSendTask(void * pvParameters)
 {
-    flash_dev_save_t *pFlash_dev_save = access_flash_dev_save();
-	//读取桩编号
-	internal_flash_read(0x0803F000, (uint32_t*)&gt_firmware_pile_para, sizeof(gt_firmware_pile_para));
-    // spi_flash_buffer_read((uint8_t *)pFlash_dev_save, 0x280000, sizeof(flash_dev_save_t));
-    //加载一个计费模型，防止计量溢出
-    load_fee_model();
+//    flash_dev_save_t *pFlash_dev_save = access_flash_dev_save();
+//	//读取桩编号
+//	internal_flash_read(0x0803F000, (uint32_t*)&gt_firmware_pile_para, sizeof(gt_firmware_pile_para));
+//    // spi_flash_buffer_read((uint8_t *)pFlash_dev_save, 0x280000, sizeof(flash_dev_save_t));
+//    //加载一个计费模型，防止计量溢出
+//    load_fee_model();
 
-	memcpy(charge_data_info.pile_num, gt_firmware_pile_para.pile_num, 20);
-	SegPrintf("<pile_num>: %s\r\n\r\n",gt_firmware_pile_para.pile_num);
-    
-	// 将桩编号转换成云快充识别的桩编号
-	convertStringToHex((char*)charge_data_info.pile_num, pile_num);
-    // convertStringToHex(PILE_NUM, pile_num);
-	
-	set_charger_serial(pile_num);
+//	memcpy(charge_data_info.pile_num, gt_firmware_pile_para.pile_num, 20);
+//	SegPrintf("<pile_num>: %s\r\n\r\n",gt_firmware_pile_para.pile_num);
+//    
+//	// 将桩编号转换成云快充识别的桩编号
+//	convertStringToHex((char*)charge_data_info.pile_num, pile_num);
+//    // convertStringToHex(PILE_NUM, pile_num);
+//	
+//	set_charger_serial(pile_num);
 
-    if (is_all_zero(pile_num, 7))
-        power_state.is_unwritten_id = 1;
-	
-	//读取蓝牙信息
-	// internal_flash_read(0x0803E800, (uint32_t*)&ble_save_data, sizeof(ts_ble_save_data));
+//    if (is_all_zero(pile_num, 7))
+//        power_state.is_unwritten_id = 1;
+//	
+//	//读取蓝牙信息
+//	// internal_flash_read(0x0803E800, (uint32_t*)&ble_save_data, sizeof(ts_ble_save_data));
 
-    if(gt_firmware_pile_para.pnp_flag == 0x5a && (gt_firmware_pile_para.pnp_mode == 0 || gt_firmware_pile_para.pnp_mode == 1))
-	{
-		charge_data_info.pnp_mode_flag = gt_firmware_pile_para.pnp_mode ;
-	}
-	
-	//IP地址
-	if(gt_firmware_pile_para.ip_addr_flag == 0x5a)
-		;
-	else
-		memcpy(gt_firmware_pile_para.ip_addr, NET_IP, 33);
-	
-	//IP端口号
-	if(gt_firmware_pile_para.port_flag == 0x5a)
-		;
-	else
-		gt_firmware_pile_para.port = NET_PORT;	
+//    if(gt_firmware_pile_para.pnp_flag == 0x5a && (gt_firmware_pile_para.pnp_mode == 0 || gt_firmware_pile_para.pnp_mode == 1))
+//	{
+//		charge_data_info.pnp_mode_flag = gt_firmware_pile_para.pnp_mode ;
+//	}
+//	
+//	//IP地址
+//	if(gt_firmware_pile_para.ip_addr_flag == 0x5a)
+//		;
+//	else
+//		memcpy(gt_firmware_pile_para.ip_addr, NET_IP, 33);
+//	
+//	//IP端口号
+//	if(gt_firmware_pile_para.port_flag == 0x5a)
+//		;
+//	else
+//		gt_firmware_pile_para.port = NET_PORT;	
 
-    //读取flash中储存的平台设置
-    gt_now_start_mode_data.start_mode_byte = pFlash_dev_save->current_start_type;
+//    //读取flash中储存的平台设置
+//    gt_now_start_mode_data.start_mode_byte = pFlash_dev_save->current_start_type;
 
-    charge_data_info.card_mode_flag = gt_now_start_mode_data.start_mode_bit.card_start;
-    charge_data_info.pnp_mode_flag  = gt_now_start_mode_data.start_mode_bit.plug_play_start;
-    
-    // if (pFlash_dev_save->current_start_type == 0xFFFF)
-    // {
-    //     gt_now_start_mode_data.start_mode_byte = 0;
-    //     charge_data_info.card_mode_flag = gt_now_start_mode_data.start_mode_bit.card_start = 1;
-    //     charge_data_info.pnp_mode_flag  = gt_now_start_mode_data.start_mode_bit.plug_play_start;
-    //     pFlash_dev_save->current_start_type = gt_now_start_mode_data.start_mode_byte;
-    // }
+//    charge_data_info.card_mode_flag = gt_now_start_mode_data.start_mode_bit.card_start;
+//    charge_data_info.pnp_mode_flag  = gt_now_start_mode_data.start_mode_bit.plug_play_start;
+//    
+//    // if (pFlash_dev_save->current_start_type == 0xFFFF)
+//    // {
+//    //     gt_now_start_mode_data.start_mode_byte = 0;
+//    //     charge_data_info.card_mode_flag = gt_now_start_mode_data.start_mode_bit.card_start = 1;
+//    //     charge_data_info.pnp_mode_flag  = gt_now_start_mode_data.start_mode_bit.plug_play_start;
+//    //     pFlash_dev_save->current_start_type = gt_now_start_mode_data.start_mode_byte;
+//    // }
 
-    if (pFlash_dev_save->bind == 1)
-    {
-        charge_data_info.net_bind_state = 1;
-    }
-    else
-    {
-        charge_data_info.net_bind_state = 0;
-    }
+//    if (pFlash_dev_save->bind == 1)
+//    {
+//        charge_data_info.net_bind_state = 1;
+//    }
+//    else
+//    {
+//        charge_data_info.net_bind_state = 0;
+//    }
 
-    if (pFlash_dev_save->max_current_set == 0xFF){}
-    else
-    {
-        charge_data_info.default_power_flag = 1;
-        charge_data_info.demand_cur = pFlash_dev_save->max_current_set;
-    }
+//    if (pFlash_dev_save->max_current_set == 0xFF){}
+//    else
+//    {
+//        charge_data_info.default_power_flag = 1;
+//        charge_data_info.demand_cur = pFlash_dev_save->max_current_set;
+//    }
 
-    if (charge_data_info.demand_cur == 32)
-    {
-        charge_data_info.default_power_flag = 0;
-    }
-    
-    
-    ts_rtc_time st_tm;
-    ts_rtc_time ed_tm;
-    cp56time2a_to_datatime(pFlash_dev_save->time_start_time, &st_tm);
-    cp56time2a_to_datatime(pFlash_dev_save->time_stop_time, &ed_tm);
+//    if (charge_data_info.demand_cur == 32)
+//    {
+//        charge_data_info.default_power_flag = 0;
+//    }
+//    
+//    
+//    ts_rtc_time st_tm;
+//    ts_rtc_time ed_tm;
+//    cp56time2a_to_datatime(pFlash_dev_save->time_start_time, &st_tm);
+//    cp56time2a_to_datatime(pFlash_dev_save->time_stop_time, &ed_tm);
 
-    charge_data_info.book_start_time = time_to_s(&st_tm);
-    charge_data_info.book_end_time = time_to_s(&ed_tm);
+//    charge_data_info.book_start_time = time_to_s(&st_tm);
+//    charge_data_info.book_end_time = time_to_s(&ed_tm);
 
-    if (charge_data_info.book_end_time > 0 && charge_data_info.book_end_time < charge_data_info.book_start_time)
-    {
-        charge_data_info.book_end_time = charge_data_info.book_end_time + 86400;
-    }
+//    if (charge_data_info.book_end_time > 0 && charge_data_info.book_end_time < charge_data_info.book_start_time)
+//    {
+//        charge_data_info.book_end_time = charge_data_info.book_end_time + 86400;
+//    }
 
-    if ((charge_data_info.book_start_time != 0 || charge_data_info.book_end_time != 0) && (pFlash_dev_save->timed_effective_method == 1 || pFlash_dev_save->timed_effective_method == 2))
-    {
-        charge_data_info.book_flag = 1;
-    }
-    else
-    {
-        charge_data_info.book_flag = 0;
-    }
+//    if ((charge_data_info.book_start_time != 0 || charge_data_info.book_end_time != 0) && (pFlash_dev_save->timed_effective_method == 1 || pFlash_dev_save->timed_effective_method == 2))
+//    {
+//        charge_data_info.book_flag = 1;
+//    }
+//    else
+//    {
+//        charge_data_info.book_flag = 0;
+//    }
 
 	
 	while(1)
 	{
-		NetAppSendFunction();
+//		NetAppSendFunction();
+		at_send_cmd("AT+QIACT?\r\n", "OK\r\n", cmd_buf, 2000);
 		vTaskDelay(10);
 	}	
 }
@@ -283,12 +284,12 @@ void NetAppSendFunction(void)
 
 void NetAppRecvFunction(void)
 {
-    ts_uart2_data *p = NULL;
-    BaseType_t event = uart2_message_queue_get((uint32_t *)&p, portMAX_DELAY); //等待消息
-    if(event == pdTRUE)
-    {
-        at_recv_parser(p->data, p->length);
-    }
+//    ts_uart2_data *p = NULL;
+//    BaseType_t event = uart2_message_queue_get((uint32_t *)&p, portMAX_DELAY); //等待消息
+//    if(event == pdTRUE)
+//    {
+//        at_recv_parser(p->data, p->length);
+//    }
 }    
 
 /********************************************************************************/
