@@ -78,7 +78,7 @@ void MainAppInit(void)
 	CardFunctionAppInit();
   LEDFunctionAppInit();
 	TimerFunctionAppInit();
-	//LCDFunctionAppInit();
+	LCDFunctionAppInit();
 	LeakFunctionAppInit();
 	ErrFunctionAppInit();
 	//BlueFunctionAppInit();
