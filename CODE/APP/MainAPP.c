@@ -38,7 +38,7 @@ static void MainAPPHardwareInit(void)
 	driver_uart2_init(115200);  //网络
 	driver_uart3_init(115200);  //漏电
 	driver_uart4_init(4800);    //电表
-//	driver_uart5_init(115200);	//屏幕
+	driver_uart5_init(115200);	//屏幕
 	driver_uart7_init(9600);    //刷卡
 	driver_adc_init();
 	driver_pwm_init();
